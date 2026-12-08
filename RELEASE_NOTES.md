@@ -18,6 +18,20 @@ Each job file keeps its own version history in its header block.
 
 ---
 
+## v1.0.16
+The GitHub upload / download of findAll data (added in v1.0.15) is removed - it was too complicated.
+
+- `//gs update` installs the newest release from GitHub and reloads GearSwap (check / force / previous / <version> / list, as in v1.0.14).
+- Before that it still copies the logged-in character's findAll data (Shadowhammer, Mythrandiir, Scracheebrat, Vayne) into `data/export_findall/` on this PC only, with a line saying when it was saved. `//gs update findall` runs only that copy.
+- No GitHub token is used or needed.
+
+| File | Version | Notes |
+|---|---|---|
+| gs_update.lua | 1.2.0 | findAll upload/download removed; local copy kept |
+| data/Mythrandiir_SAM.lua | v1.08 | Unchanged. |
+| data/Shadowhammer_WAR.lua | v1.08 | Unchanged. |
+| data/Shadowhammer_THF.lua | v1.04 | Unchanged. |
+
 ## v1.0.15
 New: `//gs update` now shares findAll data between PCs before it updates anything.
 

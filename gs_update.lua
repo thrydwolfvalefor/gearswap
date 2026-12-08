@@ -8,7 +8,7 @@ gs_update.lua - GearSwap module: //gs update (download the newest GearSwap relea
   //gs update previous   go back to the release before yours.
   //gs update 1.0.14     install that exact release.
   //gs update list       the releases you can pick.
-  //gs update findall    only share findAll exports (data/export_findall <-> GitHub), no release update.
+  //gs update findall    only copy findAll data into data/export_findall (local), no release update.
 
   Repo: https://github.com/thrydwolfvalefor/gearswap
     main          - the newest release.
@@ -32,26 +32,20 @@ gs_update.lua - GearSwap module: //gs update (download the newest GearSwap relea
        written is put back. manifest.txt is written last (it records the installed release).
     5. Reloads GearSwap; afterwards one line says "Updated and reloaded - GearSwap release vX (was vY)."
 
-  Never touched: data/backups/, data/export/, data/export_findall/, releases/, github_token.txt,
+  Never touched: data/backups/, data/export/, data/export_findall/, releases/,
   and any file the release doesn't list (your own job files stay as they are). Files are never deleted.
 
-  findAll exports (runs FIRST, before the release update; //gs update findall runs only this part):
-    data/export_findall/<Name>.lua holds the newest known findAll data for each character in
-    FINDALL_CHARS, shared between PCs through the "findall-data" branch of the same GitHub repo.
-    Each copy starts with a stamp line:  -- export_findall <Name> saved <epoch> (<UTC date>) on <PC>
-      1. The character you are logged in as: findAll keeps that file current while you play, so it
-         is the newest copy anywhere. If it differs from export_findall (or from GitHub's copy), it is
-         copied into export_findall with the time now.
-         Other characters' findAll files on this PC are only copied if export_findall has nothing for
-         them yet, stamped "saved 0" (unknown age) - any dated copy beats them.
-      2. Each export_findall file is compared with GitHub's copy: GitHub newer -> downloaded here;
-         this PC newer -> uploaded. Uploading needs a GitHub token in GearSwap/github_token.txt
-         (classic token with public_repo scope, or a fine-grained token with Contents read/write on
-         this repo). Without it this PC only downloads. The token file never goes into a release.
-    If GitHub can't be reached, the export step reports it and the release update still runs.
+  findAll export copy (runs FIRST, local only - nothing is uploaded or downloaded; //gs update findall
+  runs only this part):
+    data/export_findall/<Name>.lua keeps a copy of findAll's data for each character in FINDALL_CHARS.
+    Line 1 is a stamp:  -- export_findall <Name> saved <epoch> (<UTC date>) on <PC>
+      - The character you are logged in as: findAll keeps that file current while you play, so if it
+        differs from the export copy it is copied in with the time now.
+      - Other characters' findAll files on this PC are only copied if export_findall has nothing for
+        them yet, stamped "saved 0" (age unknown).
 ]]
 
-local M = { version = '1.1.0' }
+local M = { version = '1.2.0' }
 
 local REPO = 'thrydwolfvalefor/gearswap'
 local REPO_RAW = 'https://raw.githubusercontent.com/' .. REPO .. '/'
@@ -65,13 +59,9 @@ local MANIFEST = 'manifest.txt'
 local TIMEOUT_SECONDS = 15
 local NOTIFY_FILE = 'update_notify.txt'
 
--- findAll export sharing
+-- findAll export copy (local only)
 local FINDALL_CHARS = { 'Shadowhammer', 'Mythrandiir', 'Scracheebrat', 'Vayne' }
-local FINDALL_BRANCH = 'findall-data'
-local EXPORT_DIR = 'data/export_findall/'          -- in GearSwap
-local REMOTE_DIR = 'export_findall/'               -- in the findall-data branch
-local TOKEN_FILE = 'github_token.txt'              -- GearSwap root, never released
-local API_CONTENTS = 'https://api.github.com/repos/' .. REPO .. '/contents/'
+local EXPORT_DIR = 'data/export_findall/'          -- in GearSwap, never part of a release
 
 local COLOR = { info = 207, ok = 158, err = 167 }
 local function say(s) windower.add_to_chat(COLOR.info, 'GearSwap: ' .. s) end
@@ -105,7 +95,7 @@ local function is_safe_path(rel)
     for _, p in ipairs(NEVER) do
         if low:sub(1, #p) == p then return false end
     end
-    if low == NOTIFY_FILE or low == TOKEN_FILE or low:match('github_token') then return false end
+    if low == NOTIFY_FILE or low:match('github_token') then return false end
     return low:match('%.lua$') or low:match('%.md$') or low:match('%.txt$')
         or low:match('%.xlsx$') or low:match('%.gitignore$')
 end
@@ -386,66 +376,14 @@ local function do_update(mode, ref, pinned)
 end
 
 ----------------------------------------------------------------------------------------------
--- findAll export sharing (data/export_findall <-> GitHub findall-data branch)
+-- findAll export copy (findAll/data -> GearSwap/data/export_findall, local only)
 ----------------------------------------------------------------------------------------------
-local B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'
-local B64_INDEX = {}
-for i = 1, 64 do B64_INDEX[B64:sub(i, i)] = i - 1 end
-
-local function b64_encode(s)
-    local out, n = {}, #s
-    for i = 1, n, 3 do
-        local a, b, c = s:byte(i, i + 2)
-        local v = a * 65536 + (b or 0) * 256 + (c or 0)
-        local c1 = math.floor(v / 262144) % 64
-        local c2 = math.floor(v / 4096) % 64
-        local c3 = math.floor(v / 64) % 64
-        local c4 = v % 64
-        out[#out + 1] = B64:sub(c1 + 1, c1 + 1) .. B64:sub(c2 + 1, c2 + 1) ..
-            (b and B64:sub(c3 + 1, c3 + 1) or '=') .. (c and B64:sub(c4 + 1, c4 + 1) or '=')
-    end
-    return table.concat(out)
-end
-M.b64_encode = b64_encode
-
-local function b64_decode(s)
-    s = s:gsub('[^%w%+/=]', '')
-    local out = {}
-    for i = 1, #s, 4 do
-        local q = s:sub(i, i + 3)
-        local v, pad = 0, 0
-        for j = 1, 4 do
-            local ch = q:sub(j, j)
-            if ch == '=' or ch == '' then pad = pad + 1; v = v * 64
-            else v = v * 64 + (B64_INDEX[ch] or 0) end
-        end
-        local b1 = math.floor(v / 65536) % 256
-        local b2 = math.floor(v / 256) % 256
-        local b3 = v % 256
-        out[#out + 1] = string.char(b1)
-        if pad < 2 then out[#out + 1] = string.char(b2) end
-        if pad < 1 then out[#out + 1] = string.char(b3) end
-    end
-    return table.concat(out)
-end
-M.b64_decode = b64_decode
-
-local function json_escape(s)
-    return (s:gsub('[%c"\\]', function(c)
-        if c == '"' then return '\\"' elseif c == '\\' then return '\\\\'
-        elseif c == '\n' then return '\\n' elseif c == '\r' then return '\\r' elseif c == '\t' then return '\\t' end
-        return string.format('\\u%04x', c:byte())
-    end))
-end
-
--- "-- export_findall <Name> saved <epoch> (...) on <PC>\n<findAll file>" -> epoch, body, line
+-- "-- export_findall <Name> saved <epoch> (...) on <PC>\n<findAll file>" -> epoch, body
 local function split_stamp(text)
     if not text then return nil end
     local line, rest = text:match('^(%-%- export_findall [^\n]*)\n(.*)$')
-    if line then
-        return tonumber(line:match(' saved (%d+)')) or 0, rest, line
-    end
-    return 0, text, nil                 -- no stamp = unknown age
+    if line then return tonumber(line:match(' saved (%d+)')) or 0, rest end
+    return 0, text
 end
 M.split_stamp = split_stamp
 
@@ -454,20 +392,9 @@ local function make_stamp(name, epoch, pc)
     return '-- export_findall ' .. name .. ' saved ' .. epoch .. ' (' .. when .. ') on ' .. (pc or '?')
 end
 
-local function stamp_text(epoch)
-    return epoch > 0 and os.date('%Y-%m-%d %H:%M', epoch) or 'unknown age'
-end
-
 local function pc_name()
     local n = os.getenv and os.getenv('COMPUTERNAME')
     return (n and n ~= '') and n or 'this PC'
-end
-
-local function read_token()
-    local t = read_file(path(TOKEN_FILE))
-    if not t then return nil end
-    t = t:match('^%s*(%S+)%s*$')
-    return t
 end
 
 local function findall_data_path(name)
@@ -479,121 +406,44 @@ end
 -- A findAll data file must compile and start with "return".
 local function valid_findall(body)
     if not body or not body:match('^%s*return%s*{') then return false end
-    local chunk = loadstring(body, 'findall')
-    return chunk ~= nil
+    return loadstring(body, 'findall') ~= nil
 end
 
--- GitHub's copy: {sha=, epoch=, body=, line=} or false (none yet) or nil, err (could not read)
-local function remote_get(name, token)
-    local url = API_CONTENTS .. REMOTE_DIR .. name .. '.lua?ref=' .. FINDALL_BRANCH
-    local hdr = { Accept = 'application/vnd.github+json' }
-    if token then hdr.Authorization = 'token ' .. token end
-    local body, e, code = http_request('GET', url, nil, hdr)
-    if not body then
-        if code == 404 then return false end
-        return nil, e
-    end
-    local sha = body:match('"sha"%s*:%s*"(%x+)"')
-    local content = body:match('"content"%s*:%s*"(.-)"')
-    if not sha or not content then return nil, 'unexpected reply from GitHub' end
-    local text = b64_decode((content:gsub('\\n', '')))
-    local epoch, b, line = split_stamp(text)
-    return { sha = sha, epoch = epoch, body = b, line = line, text = text }
-end
-
-local function remote_put(name, text, sha, token)
-    local url = API_CONTENTS .. REMOTE_DIR .. name .. '.lua'
-    local msg = 'export_findall: ' .. name .. ' from ' .. pc_name() .. ' ' .. os.date('!%Y-%m-%d %H:%M UTC')
-    local json = '{"message":"' .. json_escape(msg) .. '","branch":"' .. FINDALL_BRANCH .. '","content":"' ..
-        b64_encode(text) .. '"' .. (sha and (',"sha":"' .. sha .. '"') or '') .. '}'
-    local hdr = { Accept = 'application/vnd.github+json', Authorization = 'token ' .. token,
-                  ['Content-Type'] = 'application/json' }
-    local body, e = http_request('PUT', url, json, hdr)
-    if not body then return false, e end
-    return true
-end
-
-local function sync_findall()
+local function copy_findall()
     local me = nil
     pcall(function()
         local p = windower.ffxi.get_player()
         me = p and p.name
     end)
-    local token = read_token()
-    local now = os.time()
-    local pc = pc_name()
-    local lines, problems = {}, 0
+    local copied = {}
     for _, name in ipairs(FINDALL_CHARS) do
         local exp_rel = EXPORT_DIR .. name .. '.lua'
         local exp_text = read_file(path(exp_rel))
-        local e_epoch, e_body = split_stamp(exp_text)
+        local _, e_body = split_stamp(exp_text)
         local fa = read_file(findall_data_path(name))
-        if fa and not valid_findall(fa) then fa = nil end
-
-        local remote, rerr = remote_get(name, token)
-        if remote == nil then problems = problems + 1 end
-
-        -- 1. local findAll -> export_findall
-        local status = nil
-        local live = (fa ~= nil and name == me)     -- logged in here: this data is the newest anywhere
-        if live then
-            local differs = (e_body ~= fa) or (remote and remote.body ~= fa)
-            if differs then
-                -- stamp past GitHub's copy too, so a PC whose clock runs ahead can't beat live data
-                local epoch = math.max(now, (remote and remote.epoch or 0) + 1)
+        if fa and valid_findall(fa) then
+            if name == me and e_body ~= fa then
                 ensure_dirs(exp_rel)
-                exp_text = make_stamp(name, epoch, pc) .. '\n' .. fa
-                write_file(path(exp_rel), exp_text)
-                e_epoch, e_body = epoch, fa
-                status = 'copied from findAll (logged in here)'
-            end
-        elseif fa and not exp_text then
-            ensure_dirs(exp_rel)
-            exp_text = make_stamp(name, 0, pc) .. '\n' .. fa
-            write_file(path(exp_rel), exp_text)
-            e_epoch, e_body = 0, fa
-            status = 'copied from findAll (age unknown)'
-        end
-
-        -- 2. export_findall <-> GitHub
-        if remote == nil then
-            lines[#lines + 1] = name .. ': ' .. (status and (status .. '; ') or '') .. 'GitHub not checked (' .. tostring(rerr) .. ')'
-        elseif remote and exp_text and remote.body == e_body then
-            lines[#lines + 1] = name .. ': ' .. (status and (status .. '; ') or '') .. 'same as GitHub (' .. stamp_text(math.max(e_epoch, remote.epoch)) .. ')'
-        elseif remote and not live and (not exp_text or remote.epoch > e_epoch) then
-            if valid_findall(remote.body) then
+                write_file(path(exp_rel), make_stamp(name, os.time(), pc_name()) .. '\n' .. fa)
+                copied[#copied + 1] = name .. ' (logged in here)'
+            elseif not exp_text then
                 ensure_dirs(exp_rel)
-                write_file(path(exp_rel), remote.text)
-                lines[#lines + 1] = name .. ': downloaded newer copy from GitHub (' .. stamp_text(remote.epoch) .. ')'
-            else
-                problems = problems + 1
-                lines[#lines + 1] = name .. ': GitHub copy is not a valid findAll file - kept yours'
+                write_file(path(exp_rel), make_stamp(name, 0, pc_name()) .. '\n' .. fa)
+                copied[#copied + 1] = name .. ' (age unknown)'
             end
-        elseif exp_text then
-            -- this PC is newer (or GitHub has none)
-            if not token then
-                lines[#lines + 1] = name .. ': ' .. (status and (status .. '; ') or '') .. 'newer here (' .. stamp_text(e_epoch) .. ') - not uploaded: no ' .. TOKEN_FILE
-            else
-                local ok, perr = remote_put(name, exp_text, remote and remote.sha or nil, token)
-                if ok then
-                    lines[#lines + 1] = name .. ': ' .. (status and (status .. '; ') or '') .. 'uploaded to GitHub (' .. stamp_text(e_epoch) .. ')'
-                else
-                    problems = problems + 1
-                    lines[#lines + 1] = name .. ': ' .. (status and (status .. '; ') or '') .. 'upload failed (' .. tostring(perr) .. ')'
-                end
-            end
-        else
-            lines[#lines + 1] = name .. ': no findAll data on this PC or GitHub yet'
         end
     end
-    say('findAll exports: ' .. table.concat(lines, ' | '))
-    if problems > 0 then err('findAll exports: ' .. problems .. ' problem(s) above - the release update continues.') end
+    if #copied > 0 then
+        say('findAll export: copied ' .. table.concat(copied, ', ') .. ' to ' .. EXPORT_DIR)
+    end
+    return copied
 end
-M.sync_findall = sync_findall
+M.copy_findall = copy_findall
 
-local function run_sync()
-    local ok, e = pcall(sync_findall)
-    if not ok then err('findAll exports: failed (' .. tostring(e) .. ') - the release update continues.') end
+local function run_copy(verbose)
+    local ok, e = pcall(copy_findall)
+    if not ok then err('findAll export: failed (' .. tostring(e) .. ') - the release update continues.')
+    elseif verbose and #e == 0 then say('findAll export: ' .. EXPORT_DIR .. ' is already current.') end
 end
 
 -- args = the words after "update"
@@ -602,10 +452,10 @@ function M.command(args)
     for _, a in ipairs(args) do
         a = tostring(a):lower()
         if a == 'help' then
-            say('//gs update - first shares findAll exports (data/export_findall <-> GitHub), then installs the newest GearSwap release (addon + job files) and reloads. check = only compare; force = install even if not newer and replace job files edited here; previous = back to the release before yours; <version> = that release; list = releases you can pick; findall = only the findAll export step. data/backups, data/export and data/export_findall are never touched by the release update.')
+            say('//gs update - first copies the logged-in character\'s findAll data to data/export_findall, then installs the newest GearSwap release (addon + job files) and reloads. check = only compare; force = install even if not newer and replace job files edited here; previous = back to the release before yours; <version> = that release; list = releases you can pick; findall = only the findAll copy. data/backups, data/export and data/export_findall are never touched by the release update.')
             return
         elseif a == 'findall' or a == 'export' or a == 'exports' then
-            run_sync()
+            run_copy(true)
             return
         elseif a == 'list' or a == 'versions' then
             local list, e = fetch_versions()
@@ -625,7 +475,7 @@ function M.command(args)
         end
     end
     if want and sub == 'check' then err('Update: check compares with the newest release - use //gs update list to see the releases.'); return end
-    run_sync()      -- findAll exports first, before anything else
+    run_copy(false)     -- findAll export copy first, before anything else
     local ok, e
     if want then
         local v, why = pick_version(want)
@@ -665,4 +515,7 @@ return M
         wins against GitHub's findall-data branch: download if GitHub is newer, upload (contents API,
         token in github_token.txt) if this PC is newer. export_findall and the token file are never
         part of a release.
+  1.2.0 (GearSwap release 1.0.16) - GitHub upload/download of findAll exports removed (Mark: too
+        complicated). //gs update still first copies the logged-in character's findAll file (and seeds
+        empty slots) into data/export_findall, locally only. No token, no findall-data branch use.
 ]]
