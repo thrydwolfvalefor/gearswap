@@ -18,6 +18,19 @@ Each job file keeps its own version history in its header block.
 
 ---
 
+## v1.0.17
+`//gs update` only updates GearSwap now: the findAll copy into `data/export_findall` is removed too (part of the dropped findAll sharing idea).
+
+- `//gs update` installs the newest release from GitHub and reloads GearSwap: `check`, `force`, `previous`, `<version>`, `list`.
+- `data/export_findall` (if you have one), `data/backups`, `data/export` and `releases` are never touched.
+
+| File | Version | Notes |
+|---|---|---|
+| gs_update.lua | 1.3.0 | findAll copy removed; release update only |
+| data/Mythrandiir_SAM.lua | v1.08 | Unchanged. |
+| data/Shadowhammer_WAR.lua | v1.08 | Unchanged. |
+| data/Shadowhammer_THF.lua | v1.04 | Unchanged. |
+
 ## v1.0.16
 The GitHub upload / download of findAll data (added in v1.0.15) is removed - it was too complicated.
 

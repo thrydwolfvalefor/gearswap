@@ -8,7 +8,6 @@ gs_update.lua - GearSwap module: //gs update (download the newest GearSwap relea
   //gs update previous   go back to the release before yours.
   //gs update 1.0.14     install that exact release.
   //gs update list       the releases you can pick.
-  //gs update findall    only copy findAll data into data/export_findall (local), no release update.
 
   Repo: https://github.com/thrydwolfvalefor/gearswap
     main          - the newest release.
@@ -35,17 +34,9 @@ gs_update.lua - GearSwap module: //gs update (download the newest GearSwap relea
   Never touched: data/backups/, data/export/, data/export_findall/, releases/,
   and any file the release doesn't list (your own job files stay as they are). Files are never deleted.
 
-  findAll export copy (runs FIRST, local only - nothing is uploaded or downloaded; //gs update findall
-  runs only this part):
-    data/export_findall/<Name>.lua keeps a copy of findAll's data for each character in FINDALL_CHARS.
-    Line 1 is a stamp:  -- export_findall <Name> saved <epoch> (<UTC date>) on <PC>
-      - The character you are logged in as: findAll keeps that file current while you play, so if it
-        differs from the export copy it is copied in with the time now.
-      - Other characters' findAll files on this PC are only copied if export_findall has nothing for
-        them yet, stamped "saved 0" (age unknown).
 ]]
 
-local M = { version = '1.2.0' }
+local M = { version = '1.3.0' }
 
 local REPO = 'thrydwolfvalefor/gearswap'
 local REPO_RAW = 'https://raw.githubusercontent.com/' .. REPO .. '/'
@@ -58,10 +49,6 @@ local MIN_VERSION = '1.0.14'       -- the first release with //gs update
 local MANIFEST = 'manifest.txt'
 local TIMEOUT_SECONDS = 15
 local NOTIFY_FILE = 'update_notify.txt'
-
--- findAll export copy (local only)
-local FINDALL_CHARS = { 'Shadowhammer', 'Mythrandiir', 'Scracheebrat', 'Vayne' }
-local EXPORT_DIR = 'data/export_findall/'          -- in GearSwap, never part of a release
 
 local COLOR = { info = 207, ok = 158, err = 167 }
 local function say(s) windower.add_to_chat(COLOR.info, 'GearSwap: ' .. s) end
@@ -375,87 +362,13 @@ local function do_update(mode, ref, pinned)
     coroutine.schedule(function() windower.send_command('lua r gearswap') end, 0.5)
 end
 
-----------------------------------------------------------------------------------------------
--- findAll export copy (findAll/data -> GearSwap/data/export_findall, local only)
-----------------------------------------------------------------------------------------------
--- "-- export_findall <Name> saved <epoch> (...) on <PC>\n<findAll file>" -> epoch, body
-local function split_stamp(text)
-    if not text then return nil end
-    local line, rest = text:match('^(%-%- export_findall [^\n]*)\n(.*)$')
-    if line then return tonumber(line:match(' saved (%d+)')) or 0, rest end
-    return 0, text
-end
-M.split_stamp = split_stamp
-
-local function make_stamp(name, epoch, pc)
-    local when = epoch > 0 and os.date('!%Y-%m-%d %H:%M:%S UTC', epoch) or 'unknown time'
-    return '-- export_findall ' .. name .. ' saved ' .. epoch .. ' (' .. when .. ') on ' .. (pc or '?')
-end
-
-local function pc_name()
-    local n = os.getenv and os.getenv('COMPUTERNAME')
-    return (n and n ~= '') and n or 'this PC'
-end
-
-local function findall_data_path(name)
-    local base = windower.windower_path and (windower.windower_path .. 'addons/findAll/data/')
-        or (windower.addon_path .. '../findAll/data/')
-    return base .. name .. '.lua'
-end
-
--- A findAll data file must compile and start with "return".
-local function valid_findall(body)
-    if not body or not body:match('^%s*return%s*{') then return false end
-    return loadstring(body, 'findall') ~= nil
-end
-
-local function copy_findall()
-    local me = nil
-    pcall(function()
-        local p = windower.ffxi.get_player()
-        me = p and p.name
-    end)
-    local copied = {}
-    for _, name in ipairs(FINDALL_CHARS) do
-        local exp_rel = EXPORT_DIR .. name .. '.lua'
-        local exp_text = read_file(path(exp_rel))
-        local _, e_body = split_stamp(exp_text)
-        local fa = read_file(findall_data_path(name))
-        if fa and valid_findall(fa) then
-            if name == me and e_body ~= fa then
-                ensure_dirs(exp_rel)
-                write_file(path(exp_rel), make_stamp(name, os.time(), pc_name()) .. '\n' .. fa)
-                copied[#copied + 1] = name .. ' (logged in here)'
-            elseif not exp_text then
-                ensure_dirs(exp_rel)
-                write_file(path(exp_rel), make_stamp(name, 0, pc_name()) .. '\n' .. fa)
-                copied[#copied + 1] = name .. ' (age unknown)'
-            end
-        end
-    end
-    if #copied > 0 then
-        say('findAll export: copied ' .. table.concat(copied, ', ') .. ' to ' .. EXPORT_DIR)
-    end
-    return copied
-end
-M.copy_findall = copy_findall
-
-local function run_copy(verbose)
-    local ok, e = pcall(copy_findall)
-    if not ok then err('findAll export: failed (' .. tostring(e) .. ') - the release update continues.')
-    elseif verbose and #e == 0 then say('findAll export: ' .. EXPORT_DIR .. ' is already current.') end
-end
-
 -- args = the words after "update"
 function M.command(args)
     local sub, want = '', nil
     for _, a in ipairs(args) do
         a = tostring(a):lower()
         if a == 'help' then
-            say('//gs update - first copies the logged-in character\'s findAll data to data/export_findall, then installs the newest GearSwap release (addon + job files) and reloads. check = only compare; force = install even if not newer and replace job files edited here; previous = back to the release before yours; <version> = that release; list = releases you can pick; findall = only the findAll copy. data/backups, data/export and data/export_findall are never touched by the release update.')
-            return
-        elseif a == 'findall' or a == 'export' or a == 'exports' then
-            run_copy(true)
+            say('//gs update - installs the newest GearSwap release (addon + job files) and reloads. check = only compare; force = install even if not newer and replace job files edited here; previous = back to the release before yours; <version> = that release; list = releases you can pick; data/backups, data/export and data/export_findall are never touched by the release update.')
             return
         elseif a == 'list' or a == 'versions' then
             local list, e = fetch_versions()
@@ -475,7 +388,6 @@ function M.command(args)
         end
     end
     if want and sub == 'check' then err('Update: check compares with the newest release - use //gs update list to see the releases.'); return end
-    run_copy(false)     -- findAll export copy first, before anything else
     local ok, e
     if want then
         local v, why = pick_version(want)
@@ -518,4 +430,6 @@ return M
   1.2.0 (GearSwap release 1.0.16) - GitHub upload/download of findAll exports removed (Mark: too
         complicated). //gs update still first copies the logged-in character's findAll file (and seeds
         empty slots) into data/export_findall, locally only. No token, no findall-data branch use.
+  1.3.0 (GearSwap release 1.0.17) - findAll copy removed as well (Mark: part of the scrapped idea).
+        //gs update only installs GearSwap releases. data/export_findall is still never written.
 ]]
