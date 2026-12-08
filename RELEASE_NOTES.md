@@ -18,6 +18,20 @@ Each job file keeps its own version history in its header block.
 
 ---
 
+## v1.0.18
+One version number everywhere: the version Windower's console shows when GearSwap loads ("Addon: GearSwap (author: Byrth, version: ...)") is now the release number, the same one used here and by `//gs update`. Earlier releases still showed Byrth's original 0.940.
+
+- gearswap.lua: `_addon.version = '1.0.18'` (comment notes it is based on Byrth's GearSwap 0.940). Every release sets it.
+- gs_update.lua 1.4.0: `//gs update` refuses a downloaded gearswap.lua that doesn't carry the release number (also catches GitHub's few-minute cache right after a release). Going back to releases before 1.0.18 still works.
+
+| File | Version | Notes |
+|---|---|---|
+| gearswap.lua | 1.0.18 | Version = release number |
+| gs_update.lua | 1.4.0 | Checks gearswap.lua's version |
+| data/Mythrandiir_SAM.lua | v1.08 | Unchanged. |
+| data/Shadowhammer_WAR.lua | v1.08 | Unchanged. |
+| data/Shadowhammer_THF.lua | v1.04 | Unchanged. |
+
 ## v1.0.17
 `//gs update` only updates GearSwap now: the findAll copy into `data/export_findall` is removed too (part of the dropped findAll sharing idea).
 

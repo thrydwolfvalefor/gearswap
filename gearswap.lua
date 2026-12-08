@@ -25,7 +25,9 @@
 --SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 _addon.name = 'GearSwap'
-_addon.version = '0.940'
+-- Version = Mark's GearSwap release number (matches RELEASE_NOTES.md and //gs update).
+-- Based on Byrth's GearSwap 0.940.
+_addon.version = '1.0.18'
 _addon.author = 'Byrth'
 _addon.commands = {'gs','gearswap'}
 

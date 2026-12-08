@@ -19,7 +19,8 @@ gs_update.lua - GearSwap module: //gs update (download the newest GearSwap relea
   What it does:
     1. Reads manifest.txt: "version=X" plus one "file=<bytes> <adler32> <path>" line per file.
     2. Compares each file with the copy on this PC (size + checksum) and downloads only the ones
-       that differ. Each download is checked: exact size, same checksum, .lua files must compile.
+       that differ. Each download is checked: exact size, same checksum, .lua files must compile,
+       and gearswap.lua must carry the release number as its _addon.version (releases 1.0.18+).
        Nothing is written until every download has passed (GitHub's raw files are cached for a few
        minutes after a release - an old copy is refused, try again later).
     3. A job file in data/ that was edited on this PC since the last update (it no longer matches
@@ -36,7 +37,7 @@ gs_update.lua - GearSwap module: //gs update (download the newest GearSwap relea
 
 ]]
 
-local M = { version = '1.3.0' }
+local M = { version = '1.4.0' }
 
 local REPO = 'thrydwolfvalefor/gearswap'
 local REPO_RAW = 'https://raw.githubusercontent.com/' .. REPO .. '/'
@@ -47,6 +48,8 @@ local VERSION_LIST_URLS = {
 }
 local MIN_VERSION = '1.0.14'       -- the first release with //gs update
 local MANIFEST = 'manifest.txt'
+local MAIN_FILE = 'gearswap.lua'
+local VERSIONED_FROM = '1.0.18'   -- from this release on, gearswap.lua's _addon.version = the release number
 local TIMEOUT_SECONDS = 15
 local NOTIFY_FILE = 'update_notify.txt'
 
@@ -327,6 +330,11 @@ local function do_update(mode, ref, pinned)
             local chunk, cerr = loadstring(body, f.path)
             if not chunk then err('Update: ' .. f.path .. ' does not compile (' .. tostring(cerr) .. ') - nothing changed.'); return end
         end
+        if f.path == MAIN_FILE and ver_cmp(man.version, VERSIONED_FROM) >= 0
+           and not body:find("_addon.version = '" .. man.version .. "'", 1, true) then
+            err('Update: GitHub\'s gearswap.lua is not v' .. man.version .. ' yet (cached copy). Nothing changed; try again in a few minutes.')
+            return
+        end
         t.body = body
     end
 
@@ -432,4 +440,8 @@ return M
         empty slots) into data/export_findall, locally only. No token, no findall-data branch use.
   1.3.0 (GearSwap release 1.0.17) - findAll copy removed as well (Mark: part of the scrapped idea).
         //gs update only installs GearSwap releases. data/export_findall is still never written.
+  1.4.0 (GearSwap release 1.0.18) - gearswap.lua's _addon.version is now the release number (what
+        the console shows on load), so it matches the release notes and //gs update. A downloaded
+        gearswap.lua must carry the manifest's version (releases 1.0.18+); older releases still
+        carry 0.940, so going back to them still works.
 ]]
