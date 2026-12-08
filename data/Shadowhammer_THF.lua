@@ -1,0 +1,557 @@
+include('organizer-lib')
+
+--[[
+============================================================
+SHADOWHAMMER_THF GearSwap file v1.04
+v1.00 First THF file, built from Shadowhammer_WAR.lua v1.06 (same layout and
+      commands: gs c TP / DT / charm / doom / unlock). Sets from a scan of
+      Shadowhammer's THF gear (findAll, 2026-11-23). Added for THF:
+        gs c weapon -- cycle weapon sets: None (default, never touches
+                       main/sub, so AutoAttack's Dread Spikes swaps and Magian
+                       trial weapons are left alone) -> Tauret -> Trial
+                       (Khandroma) -> Naegling
+        gs c th     -- Treasure Hunter gear on/off in the engaged set
+      WS sets: Rudra's Storm, Shark Bite, Evisceration, Exenterator,
+      Aeolian Edge, Savage Blade. Trick Attack up at the WS -> Pillager's
+      Armlets +4 ("Trick Attack"+20). JA sets: Steal, Mug, Despoil, Flee,
+      Hide, Accomplice, Collaborator, Provoke (enmity).
+v1.01 Ammo is left alone while a ranged weapon is equipped (Mark, 2026-11-28:
+      "he has that for pulling, so leave it as is"). With nothing in the
+      range slot, ammo swaps by set/mode as before. Every equip goes through
+      equip_set(), which drops the ammo slot from the set when range isn't
+      empty. TH set: Skulk. Poulaines +1 (Mark's edit), Per. Lucky Egg back
+      in -- it only goes on when no ranged weapon is worn.
+v1.02 Skulker's pieces from //find (2026-11-28): Bonnet +1, Poulaines +1,
+      Vest, Armlets, Culottes (base Skulk. Poulaines is gone).
+        * Despoil: Skulk. Poulaines +1 ("Despoil" effect +6) + Skulker's
+          Culottes ("Despoil"+7) -- was the base Poulaines, no longer owned.
+        * Sneak Attack up at the WS (and no Trick Attack) -> Skulker's
+          Armlets ("Sneak Attack"+20). Trick Attack, or both, -> Pillager's
+          Armlets +4 as before.
+        * Conspirator JA set: Skulker's Vest ("Augments Conspirator").
+        * ALL GEAR list updated.
+v1.03 Skulker's Vest is now +1 (//find 2026-12-01); Armlets / Culottes go
+      to +1 next. best_owned() picks the first of several names found in
+      your inventory / wardrobes when the file loads, so the Skulker's
+      slots use the +1 once you have it (//gs reload) and the base piece
+      until then: Conspirator body, Sneak Attack WS hands, Despoil legs.
+v1.04 Full Skulker's +1 set (//find 2026-12-01 afternoon): Skulk. Armlets +1
+      ("Sneak Attack"+25, Acc+22 Atk+25) and Skulk. Culottes +1 ("Despoil"+9,
+      crit+5) now named directly -- v1.03's best_owned() could fall back to
+      the base pieces (no longer owned) if GearSwap loaded before your bags
+      on login. best_owned() removed. Review: the +1 set stays out of TP / WS
+      / idle -- per slot it gives up ~15% Triple Attack and ~190 Accuracy
+      against Pillager's +4 / Plun. Poulaines +1, more than its "Augments
+      Triple Attack" set bonus can return. Used for: Sneak Attack WS hands,
+      Despoil, Conspirator, Accomplice / Collaborator, TH feet.
+
+============================================================
+
+
+
+============================================================
+ALL GEAR (reference only — not equipped directly, for building
+the Sets below). Update this list as gear is upgraded/replaced.
+============================================================
+main/sub:   Tauret (Evisceration +50% main hand), Kaja Knife, Gandring (TH+3),
+            Skinflayer, Malevolence, Voluspa Knife, Khandroma (Magian trial,
+            Rudra's Storm), Naegling (Savage Blade)
+range:      Halakaala
+ammo:       Aurgelmir Orb (STP+4), Voluspa Tathlum (Acc/Atk+10), Oshasha's Treatise (WSD+3),
+            Per. Lucky Egg (TH+1)
+
+head="Pill. Bonnet +4",        -- WSD+9 crit dmg+5 Acc+63 Haste+8
+head="Skulker's Bonnet +1",    -- TA+4 Accomplice/Collaborator+15%
+body="Skulker's Vest +1",      -- Augments Conspirator, Dagger skill+28 (iLvl 119)
+hands="Skulk. Armlets +1",     -- "Sneak Attack"+25 Acc+22 Atk+25 DEX+40 (iLvl 119)
+legs="Skulk. Culottes +1",     -- "Despoil"+9 crit rate+5 (iLvl 119)
+head="Mummu Bonnet +2",        -- crit rate+5 DEX+39
+head="Plun. Bonnet +1",        -- Mug+3 Enmity+5
+
+body="Pill. Vest +4",          -- TA+7 crit dmg+6 Acc+70 Hide
+body="Mummu Jacket +2",        -- crit rate+9 DEX+48 STP+6
+body="Plunderer's Vest +1",    -- crit rate+4 crit dmg+3 Enmity+7
+
+hands="Pill. Armlets +4",      -- DW+5 "Trick Attack"+20 crit dmg+4 Acc+58
+hands="Mummu Wrists +2",       -- DA+6 crit rate+6 DEX+53
+hands="Plun. Armlets +2",      -- TH+3 Attack+48
+hands="Floral Gauntlets",      -- DW+5
+hands="Leyline Gloves",        -- MAB+15 Fast Cast+5
+
+legs="Pill. Culottes +4",      -- TA+5 crit dmg+5 STR+39 Acc+64 Atk+35
+legs="Mummu Kecks +2",         -- crit rate+7 DT-5
+legs="Plun. Culottes +1",      -- Enmity+7
+legs="Ta'lab Trousers",        -- TA+3
+
+feet="Pill. Poulaines +4",     -- Steal+15 Flee movement speed+18% Acc+62
+feet="Mummu Gamash. +2",       -- crit rate+5 AGI+57
+feet="Plun. Poulaines +1",     -- TA+3 TA damage+7
+feet="Skulk. Poulaines +1",    -- TH+3 "Despoil" effect +6
+
+neck="Asn. Gorget +2",         -- Acc+25 TA damage+5 (Rudra's Storm BiS neck)
+neck="Fotia Gorget",
+neck="Rep. Plat. Medal",       -- STR+10 Attack+30
+neck="Elite Royal Collar",     -- DT-5
+neck="Sanctity Necklace",      -- MAB+10
+
+waist="Sailfi Belt +1",        -- Haste+9 TA+2
+waist="Kentarch Belt +1",      -- DA+3 Acc+14
+waist="Fotia Belt",
+
+xxx_ear="Moonshade Earring", "Odr Earring" (DEX+10 crit+5), "Cessance Earring", "Brutal Earring",
+        "Eabani Earring" (DW+4), "Alabaster Earring" (DT-5), "Crematio Earring" (MAB+6)
+
+xxx_ring="Chirich Ring +1", "Chirich Ring", "Karieyh Ring +1" (WSD+4), "Moonbeam Ring",
+         "Defending Ring", "Murky Ring", "Saida Ring", "Unyielding Ring", "Warp Ring"
+
+back="Toutatis's Cape",        -- augments not known yet (findAll doesn't store them):
+                                  replace with the full augments line from //gs export
+back="Alabaster Mantle",       -- WSD+11
+
+============================================================
+--]]
+
+function get_sets()
+
+
+    -- Weapon sets. 'None' never touches main/sub (default): AutoAttack's Dread
+    -- Spikes level-1 weapon swap and Magian trial weapons stay as you set them.
+    -- gs c weapon cycles them.
+    Weapon_modes = {'None', 'Tauret', 'Trial', 'Naegling'}
+    Weapon_mode = 'None'
+    sets.Weapons = {}
+    sets.Weapons.Tauret   = {main="Tauret",    sub="Gandring"}
+    sets.Weapons.Trial    = {main="Khandroma", sub="Tauret"}
+    sets.Weapons.Naegling = {main="Naegling",  sub="Gandring"}
+
+    sets.Idle = {
+        ammo="Aurgelmir Orb",
+        head="Pill. Bonnet +4",
+        body="Pill. Vest +4",
+        hands="Pill. Armlets +4",
+        legs="Mummu Kecks +2",
+        feet="Pill. Poulaines +4",
+        neck="Elite Royal Collar",
+        waist="Sailfi Belt +1",
+        left_ear="Alabaster Earring",
+        right_ear="Eabani Earring",
+        left_ring="Defending Ring",
+        right_ring="Warp Ring",
+        back="Toutatis's Cape",
+    }
+
+    -- Job Ability Sets
+    sets.JA = {}
+    sets.JA.Steal        = {feet="Pill. Poulaines +4"}
+    sets.JA.Flee         = {feet="Pill. Poulaines +4"}
+    sets.JA.Hide         = {body="Pill. Vest +4"}
+    sets.JA.Mug          = {head="Plun. Bonnet +1"}
+    sets.JA.Despoil      = {legs="Skulk. Culottes +1", feet="Skulk. Poulaines +1"}
+    sets.JA.Conspirator  = {body="Skulker's Vest +1"}
+    sets.JA.Accomplice   = {head="Skulker's Bonnet +1"}
+    sets.JA.Collaborator = {head="Skulker's Bonnet +1"}
+    sets.Enmity = {
+        head="Plun. Bonnet +1",
+        body="Plunderer's Vest +1",
+        legs="Plun. Culottes +1",
+        feet="Plun. Poulaines +1",
+    }
+    sets.JA.Provoke = sets.Enmity
+
+    -- Worn on the WS when the buff is up (overlays the WS set)
+    sets.Buff = {}
+    sets.Buff['Sneak Attack'] = {hands="Skulk. Armlets +1"}  -- "Sneak Attack"+25 (v1.04)
+    sets.Buff['Trick Attack'] = {hands="Pill. Armlets +4"}   -- "Trick Attack"+20 (wins when both are up)
+
+    -- Treasure Hunter (gs c th): laid over the engaged set while on
+    TH_on = false
+    sets.TH = {
+        ammo="Per. Lucky Egg",          -- only without a ranged weapon (v1.01)
+        hands="Plun. Armlets +2",
+        feet="Skulk. Poulaines +1",
+    }
+
+    -- Status Sets
+    -- Doom set equips/locks automatically when Doomed. Manual toggle: gs c doom
+    Doom_locked = false
+    sets.Doom = {
+        neck="Nicander's Necklace",
+        waist="Gishdubar Sash",
+        left_ring="Saida Ring",
+        right_ring="Saida Ring",
+    }
+
+    -- Charm protection set. Toggle with: gs c charm  (locks these slots until toggled off)
+    Charm_locked = false
+    sets.Charm = {
+        head="Lamia Garland",
+        right_ring="Unyielding Ring",
+    }
+
+    -- Reduce Damage Taken set(s)
+    DT_locked = false        -- toggled by gs c DT; persists through aftercast
+    HP_DT_threshold = 50     -- auto-equip DT when HP% drops to or below this value
+    sets.DT = {
+        ammo="Aurgelmir Orb",
+        head="Pill. Bonnet +4",
+        body="Pill. Vest +4",
+        hands="Pill. Armlets +4",
+        legs="Mummu Kecks +2",        -- DT-5
+        feet="Pill. Poulaines +4",
+        neck="Elite Royal Collar",    -- DT-5
+        waist="Sailfi Belt +1",
+        left_ear="Alabaster Earring", -- DT-5
+        right_ear="Eabani Earring",
+        left_ring="Defending Ring",   -- DT-10
+        right_ring="Murky Ring",      -- DT-10
+        back="Toutatis's Cape",
+    }
+
+    -- Fast Casting set
+    sets.FC = {
+        hands="Leyline Gloves",
+        neck="Voltsurge Torque",
+    }
+
+    -- TP building Sets
+    sets.TP = {}
+    TP_mode = 'Normal'
+
+    sets.TP.Normal = {
+        ammo="Aurgelmir Orb",
+        head="Skulker's Bonnet +1",
+        body="Pill. Vest +4",
+        hands="Pill. Armlets +4",
+        legs="Pill. Culottes +4",
+        feet="Plun. Poulaines +1",
+        neck="Asn. Gorget +2",
+        waist="Sailfi Belt +1",
+        left_ear="Cessance Earring",
+        right_ear="Brutal Earring",
+        left_ring="Chirich Ring +1",
+        right_ring="Moonbeam Ring",
+        back="Toutatis's Cape",
+    }
+    sets.TP.Defense = {
+        ammo="Aurgelmir Orb",
+        head="Pill. Bonnet +4",
+        body="Pill. Vest +4",
+        hands="Pill. Armlets +4",
+        legs="Mummu Kecks +2",
+        feet="Plun. Poulaines +1",
+        neck="Asn. Gorget +2",
+        waist="Sailfi Belt +1",
+        left_ear="Alabaster Earring",
+        right_ear="Cessance Earring",
+        left_ring="Defending Ring",
+        right_ring="Moonbeam Ring",
+        back="Toutatis's Cape",
+    }
+    sets.TP.Acc = {
+        ammo="Voluspa Tathlum",
+        head="Pill. Bonnet +4",
+        body="Pill. Vest +4",
+        hands="Pill. Armlets +4",
+        legs="Pill. Culottes +4",
+        feet="Pill. Poulaines +4",
+        neck="Asn. Gorget +2",
+        waist="Kentarch Belt +1",
+        left_ear="Odr Earring",
+        right_ear="Cessance Earring",
+        left_ring="Chirich Ring +1",
+        right_ring="Chirich Ring",
+        back="Toutatis's Cape",
+    }
+
+    -- Weapon Skill Sets, first one is the default if not specified below
+    -- (default = multi-hit crit, like Evisceration)
+    sets.WS = {
+        ammo="Voluspa Tathlum",
+        head="Mummu Bonnet +2",
+        body="Mummu Jacket +2",
+        hands="Mummu Wrists +2",
+        legs="Mummu Kecks +2",
+        feet="Mummu Gamash. +2",
+        neck="Fotia Gorget",
+        waist="Fotia Belt",
+        left_ear="Odr Earring",
+        right_ear="Moonshade Earring",
+        left_ring="Karieyh Ring +1",
+        right_ring="Moonbeam Ring",
+        back="Toutatis's Cape",
+    }
+
+    -- Rudra's Storm: 1 hit, DEX 80%, weapon skill damage. Sneak Attack makes it
+    -- crit, so crit damage counts too; DA/TA can add hits (Kentarch Belt +1).
+    sets.WS["Rudra's Storm"] = {
+        ammo="Oshasha's Treatise",     -- WSD+3
+        head="Pill. Bonnet +4",        -- WSD+9 crit dmg+5
+        body="Pill. Vest +4",          -- crit dmg+6 TA+7
+        hands="Pill. Armlets +4",      -- crit dmg+4 DEX+50
+        legs="Pill. Culottes +4",      -- crit dmg+5 TA+5
+        feet="Pill. Poulaines +4",     -- DEX+39 Acc+62
+        neck="Asn. Gorget +2",
+        waist="Kentarch Belt +1",
+        left_ear="Odr Earring",
+        right_ear="Moonshade Earring",
+        left_ring="Karieyh Ring +1",   -- WSD+4
+        right_ring="Moonbeam Ring",
+        back="Alabaster Mantle",       -- WSD+11 (swap to a DEX/WSD Toutatis's Cape once you have one)
+    }
+
+    -- Shark Bite: 2 hits, DEX 40% AGI 40%, weapon skill damage
+    sets.WS["Shark Bite"] = set_combine(sets.WS["Rudra's Storm"], {})
+
+    -- Evisceration: 5 hits, crit rate grows with TP -> crit rate + DEX (full Mummu +2 set bonus)
+    sets.WS["Evisceration"] = set_combine(sets.WS, {})
+
+    -- Exenterator: 4 hits, AGI 73-85%
+    sets.WS["Exenterator"] = {
+        ammo="Voluspa Tathlum",
+        head="Pill. Bonnet +4",        -- AGI+42
+        body="Mummu Jacket +2",        -- AGI+44
+        hands="Pill. Armlets +4",
+        legs="Mummu Kecks +2",         -- AGI+45
+        feet="Mummu Gamash. +2",       -- AGI+57
+        neck="Fotia Gorget",
+        waist="Fotia Belt",
+        left_ear="Odr Earring",
+        right_ear="Moonshade Earring",
+        left_ring="Karieyh Ring +1",
+        right_ring="Moonbeam Ring",
+        back="Toutatis's Cape",
+    }
+
+    -- Aeolian Edge: magical (DEX 40% INT 40%), magic attack bonus
+    sets.WS["Aeolian Edge"] = {
+        ammo="Voluspa Tathlum",
+        head="Pill. Bonnet +4",
+        body="Pill. Vest +4",
+        hands="Leyline Gloves",        -- MAB+15
+        legs="Pill. Culottes +4",
+        feet="Pill. Poulaines +4",
+        neck="Sanctity Necklace",      -- MAB+10
+        waist="Fotia Belt",
+        left_ear="Crematio Earring",   -- MAB+6
+        right_ear="Moonshade Earring",
+        left_ring="Karieyh Ring +1",
+        right_ring="Moonbeam Ring",
+        back="Toutatis's Cape",
+    }
+
+    -- Savage Blade (Naegling): STR 50% MND 50%, weapon skill damage
+    sets.WS["Savage Blade"] = set_combine(sets.WS["Rudra's Storm"], {
+        neck="Rep. Plat. Medal",       -- STR+10 Attack+30
+        waist="Sailfi Belt +1",
+    })
+
+end
+
+-- v1.01: a ranged weapon (pulling) keeps whatever ammo is in; with the range
+-- slot empty the set's ammo goes on as usual.
+function ranged_equipped()
+    local r = player and player.equipment and player.equipment.range
+    return r ~= nil and r ~= '' and r ~= 'empty'
+end
+function equip_set(set)
+    if not set then return end
+    if set.ammo and ranged_equipped() then
+        local s = {}
+        for slot, item in pairs(set) do
+            if slot ~= 'ammo' then s[slot] = item end
+        end
+        set = s
+    end
+    equip(set)
+end
+
+-- Returns the correct engaged set based on DT lock and current HP.
+-- All aftercast/status_change paths call this so the logic lives in one place.
+function get_current_set()
+    if DT_locked or (player.hpp and player.hpp <= HP_DT_threshold) then
+        return sets.DT
+    end
+    if TH_on then
+        return set_combine(sets.TP[TP_mode], sets.TH)
+    end
+    return sets.TP[TP_mode]
+end
+
+-- Weapons for the current weapon mode ('None' = leave main/sub alone)
+function equip_weapons()
+    local w = sets.Weapons[Weapon_mode]
+    if w then equip_set(w) end
+end
+
+function precast(spell)
+    if buffactive['Doom'] then
+        for slot,_ in pairs(sets.Doom) do enable(slot) end  -- Doom overrides a Charm lock
+        equip_set(sets.Doom)
+        send_command('@input /p Doomed, please Cursna.')
+        for slot,_ in pairs(sets.Doom) do
+            disable(slot)
+        end
+        return  -- Don't do anything else in precast while Doomed
+    end
+    if spell.cast_time then
+        equip_set(sets.FC)
+    end
+end
+
+
+
+function midcast(spell)
+    if sets.JA[spell.english] then
+        equip_set(sets.JA[spell.english])
+    elseif spell.type == 'WeaponSkill' then
+        local ws_set = sets.WS[spell.english] or sets.WS
+        equip_set(ws_set)
+        if buffactive['Sneak Attack'] and not buffactive['Trick Attack'] and sets.Buff['Sneak Attack'] then
+            equip_set(sets.Buff['Sneak Attack'])
+        end
+        if buffactive['Trick Attack'] and sets.Buff['Trick Attack'] then
+            equip_set(sets.Buff['Trick Attack'])
+        end
+    end
+end
+
+
+function aftercast(spell)
+    if player.status == 'Engaged' then
+        equip_set(get_current_set())
+    else
+        equip_set(sets.Idle)
+    end
+end
+
+function status_change(new,old)
+    if T{'Idle','Resting'}:contains(new) then
+        equip_set(sets.Idle)
+    elseif new == 'Engaged' then
+        equip_set(get_current_set())
+    end
+end
+
+
+function self_command(command)
+    command = command:upper()
+    if command == 'DT' then
+        -- Toggle manual DT lock. While locked, aftercast will always return sets.DT
+        -- regardless of TP_mode. Toggle again (gs c DT) to release the lock.
+        DT_locked = not DT_locked
+        if DT_locked then
+            windower.add_to_chat(8, 'GearSwap: DT LOCKED')
+            equip_set(sets.DT)
+        else
+            windower.add_to_chat(8, 'GearSwap: DT UNLOCKED -- returning to ' .. TP_mode)
+            equip_set(get_current_set())
+        end
+    elseif command == 'TP' then
+        -- Cycle through Normal -> Defense -> Acc. Also clears any manual DT lock.
+        DT_locked = false
+        if TP_mode == 'Acc' then
+            TP_mode = 'Normal'
+        elseif TP_mode == 'Normal' then
+            TP_mode = 'Defense'
+        elseif TP_mode == 'Defense' then
+            TP_mode = 'Acc'
+        end
+        windower.add_to_chat(8, 'TP mode: ' .. TP_mode)
+        equip_set(get_current_set())
+    elseif command == 'TH' then
+        -- Treasure Hunter gear on/off in the engaged set
+        TH_on = not TH_on
+        windower.add_to_chat(8, 'GearSwap: Treasure Hunter ' .. (TH_on and 'ON' or 'OFF'))
+        if player.status == 'Engaged' then equip_set(get_current_set()) end
+    elseif command == 'WEAPON' then
+        -- Cycle None -> Tauret -> Trial -> Naegling. None leaves main/sub alone.
+        local nxt = 1
+        for i, m in ipairs(Weapon_modes) do
+            if m == Weapon_mode then nxt = (i % #Weapon_modes) + 1 end
+        end
+        Weapon_mode = Weapon_modes[nxt]
+        local w = sets.Weapons[Weapon_mode]
+        windower.add_to_chat(8, 'GearSwap: weapons ' .. Weapon_mode ..
+            (w and (' (' .. w.main .. ' / ' .. w.sub .. ')') or ' (main/sub left alone)'))
+        equip_weapons()
+    elseif command == 'CHARM' then
+        -- Toggle Charm protection lock. gs c charm again to release.
+        Charm_locked = not Charm_locked
+        if Charm_locked then
+            equip_set(sets.Charm)
+            for slot,_ in pairs(sets.Charm) do disable(slot) end
+            windower.add_to_chat(8, 'GearSwap: CHARM LOCKED (gs c charm to unlock)')
+        else
+            for slot,_ in pairs(sets.Charm) do
+                -- leave a slot locked if Doom is currently using it
+                if not (buffactive['Doom'] and sets.Doom[slot]) then enable(slot) end
+            end
+            windower.add_to_chat(8, 'GearSwap: CHARM UNLOCKED')
+            status_change(player.status)
+        end
+    elseif command == 'DOOM' then
+        -- Toggle manual Doom-set lock. gs c doom again to release.
+        Doom_locked = not Doom_locked
+        if Doom_locked then
+            for slot,_ in pairs(sets.Doom) do enable(slot) end  -- Doom overrides a Charm lock
+            equip_set(sets.Doom)
+            for slot,_ in pairs(sets.Doom) do disable(slot) end
+            windower.add_to_chat(8, 'GearSwap: DOOM SET LOCKED (gs c doom to unlock)')
+        else
+            if buffactive['Doom'] then
+                windower.add_to_chat(8, 'GearSwap: Still Doomed -- Doom set stays locked until cured')
+            else
+                for slot,_ in pairs(sets.Doom) do enable(slot) end
+                windower.add_to_chat(8, 'GearSwap: DOOM SET UNLOCKED')
+                status_change(player.status)
+                if Charm_locked then
+                    equip_set(sets.Charm)
+                    for slot,_ in pairs(sets.Charm) do disable(slot) end
+                end
+            end
+        end
+    elseif command == 'UNLOCK' then
+        -- Emergency release: unlock every slot (Charm, Doom, anything) and re-gear
+        Charm_locked = false
+        Doom_locked = false
+        enable('main','sub','range','ammo','head','neck','left_ear','right_ear','body','hands',
+               'left_ring','right_ring','back','waist','legs','feet')
+        windower.add_to_chat(8, 'GearSwap: ALL SLOTS UNLOCKED')
+        status_change(player.status)
+    end
+end
+
+
+function buff_change(name, gain)
+    -- Check if the buff gained/lost is Doom
+    if name == 'Doom' then
+        if gain then
+            -- Equip the full Doom set and lock every slot it uses
+            send_command('input /p Doomed! Equipping Doom set...')
+            for slot,_ in pairs(sets.Doom) do enable(slot) end  -- Doom overrides a Charm lock
+            equip_set(sets.Doom)
+            for slot,_ in pairs(sets.Doom) do
+                disable(slot)
+            end
+        elseif not Doom_locked then
+            -- Re-enable every Doom-set slot now that Doom is cured
+            -- (skipped if you locked the Doom set manually with gs c doom)
+            for slot,_ in pairs(sets.Doom) do
+                enable(slot)
+            end
+            send_command('input /p Doom removed!')
+            -- Swap back to your current standing set
+            status_change(player.status)
+            -- Re-apply the Charm lock if it was on before Doom
+            if Charm_locked then
+                equip_set(sets.Charm)
+                for slot,_ in pairs(sets.Charm) do disable(slot) end
+            end
+        end
+    end
+end
+
+
+-- HP check is handled inside get_current_set(), which is called by aftercast and
+-- status_change. With autoattack firing WSs and JAs constantly, aftercast triggers
+-- frequently enough to catch HP threshold crossings without any packet hooks.

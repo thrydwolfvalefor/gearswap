@@ -1,0 +1,122 @@
+# GearSwap job files — release notes
+
+The complete GearSwap addon (core v0.940, including my changes) plus job files
+for Shadowhammer and Mythrandiir. Nothing else needs to be installed first.
+
+Install: unzip into `Windower/addons/` (the zip holds a `GearSwap/` folder;
+let it overwrite an existing GearSwap). Then `//lua load gearswap`, or add
+`lua load gearswap` to `Windower/scripts/init.txt` so it loads every login. GearSwap picks a file by name
+(`<Character>_<JOB>.lua`), so rename a file to your own character name to use it.
+
+Shared commands in every file:
+`gs c TP` (cycle Normal / Defense / Acc), `gs c DT` (DT lock),
+`gs c charm`, `gs c doom`, `gs c unlock`, plus `gs c weapon` and `gs c th`
+in the THF and SAM files.
+HP at or below 50% switches to the DT set automatically.
+
+Each job file keeps its own version history in its header block.
+
+---
+
+## v1.0.14
+New: `//gs update` - installs the newest release straight from GitHub (github.com/thrydwolfvalefor/gearswap) and reloads GearSwap.
+
+| Command | What it does |
+|---|---|
+| `//gs update` | Newer release on GitHub? Downloads only the files that changed, installs them, reloads. |
+| `//gs update check` | Only says which release GitHub has. |
+| `//gs update force` | Installs even if not newer, and also replaces job files in data/ edited on this PC. |
+| `//gs update previous` | Back to the release before yours. |
+| `//gs update 1.0.14` | That exact release. |
+| `//gs update list` | Releases you can pick. |
+
+- A release = the whole GearSwap addon plus the job files in data/ (Shadowhammer, Mythrandiir, later Vayne and Scracheebrat) and the notes file.
+- manifest.txt lists every file with its size and checksum; downloads are checked (size, checksum, .lua compiles) before anything is written.
+- Replaced files are backed up to `data/backups/update v<old> <date time>/`. A failed write puts everything back.
+- A job file edited on a PC since its last update is kept (and reported) unless you use force. data/backups, data/export, releases and files the release doesn't list are never touched; nothing is deleted.
+- Files: new gs_update.lua and manifest.txt; gearswap.lua gets the `update` command and a help line (core version stays 0.940).
+
+| File | Version | Notes |
+|---|---|---|
+| gearswap.lua / gs_update.lua | 0.940 + gs_update 1.0.0 | //gs update |
+| data/Mythrandiir_SAM.lua | v1.08 | Unchanged. |
+| data/Shadowhammer_WAR.lua | v1.08 | Unchanged. |
+| data/Shadowhammer_THF.lua | v1.04 | Unchanged. |
+
+## v1.0.13
+| File | Version | Notes |
+|---|---|---|
+| data/Mythrandiir_SAM.lua | v1.08 | Kasuga Kabuto +2 (TP, DT) and Chirich Ring +1 x2 (TP, DT): Store TP 59, TP set DT-32, DT set DT-47. WAR v1.08 and THF v1.04 unchanged. |
+
+## v1.0.12
+| File | Version | Notes |
+|---|---|---|
+| data/Mythrandiir_SAM.lua | v1.07 | Kas. Sune-Ate +2 in physical WS sets, TP Normal/Defense and Sengikori (Atk+60, PDL+7%); Wakido Sune. +4 kept for TP Acc, magical WSs, Ageha/Hobaku, DT and Idle. |
+| data/Shadowhammer_WAR.lua | v1.08 | Boii Mufflers +2, Cuisses +2, Calligae +1 (first release with this version). |
+| data/Shadowhammer_THF.lua | v1.04 | Unchanged. |
+
+## v1.0.11
+| File | Version | Notes |
+|---|---|---|
+| data/Mythrandiir_SAM.lua | v1.06 | Fotia Gorget is the default WS neck (Kasha, Shoha, Gekko, Yukikaze, Rana, Impulse Drive, Stardiver, Ageha...); Fudo keeps Rep. Plat. Medal, magical WSs keep Sibyl Scarf. WAR v1.07 and THF v1.04 unchanged. |
+
+## v1.0.10
+| File | Version | Notes |
+|---|---|---|
+| data/Mythrandiir_SAM.lua | v1.05 | Kasuga Kote +2 in every WS set and for Sekkanoki (WSD+8 Atk+52); TP keeps Wakido Kote +4 (Store TP). WAR v1.07 and THF v1.04 unchanged. |
+
+## v1.0.9
+| File | Version | Notes |
+|---|---|---|
+| data/Mythrandiir_SAM.lua | v1.04 | Fotia Belt in every WS set (replaces the Snow / Shadow / Flame Belt picks). WAR v1.07 and THF v1.04 unchanged. |
+
+## v1.0.8
+| File | Version | Notes |
+|---|---|---|
+| data/Shadowhammer_THF.lua | v1.04 | Full Skulker's +1 set named directly (Skulk. Armlets +1 for Sneak Attack WS, Skulk. Culottes +1 for Despoil, Skulker's Vest +1 for Conspirator); v1.03's load-time bag check removed (could pick base pieces on login). Skulker's +1 kept out of TP/WS sets (Pillager's +4 stronger per slot). Other job files unchanged. |
+
+## v1.0.7
+| File | Version | Notes |
+|---|---|---|
+| data/Shadowhammer_THF.lua | v1.03 | Skulker's Vest +1 for Conspirator; Skulker's slots (Conspirator body, Sneak Attack WS hands, Despoil legs) pick the +1 automatically when it's in your bags at load (//gs reload after an upgrade), the base piece until then. Other job files unchanged. |
+
+## v1.0.6
+| File | Version | Notes |
+|---|---|---|
+| data/Mythrandiir_SAM.lua | v1.03 | Kasuga Domaru +2 / Haidate +2 in TP, DT, Idle (Domaru also in WS); Moonshade Earring in WS sets; Snow / Shadow / Flame Belt per WS skillchain property. WAR v1.06 and THF v1.02 unchanged. |
+
+## v1.0.5
+| File | Version | Notes |
+|---|---|---|
+| data/Shadowhammer_THF.lua | v1.02 | New Skulker's pieces: Despoil set = Skulker's Culottes + Skulk. Poulaines +1 (base Poulaines gone); Sneak Attack up at a WS (no Trick Attack) -> Skulker's Armlets ("Sneak Attack"+20); Conspirator -> Skulker's Vest. WAR v1.06 and SAM v1.02 unchanged. |
+
+## v1.0.4
+| File | Version | Notes |
+|---|---|---|
+| data/Shadowhammer_THF.lua | v1.01 | Ammo left alone while a ranged weapon is equipped (kept for pulling); with the range slot empty, ammo swaps by set/mode. TH set: Skulk. Poulaines +1, Per. Lucky Egg back in (only without a ranged weapon). WAR v1.06 and SAM v1.02 unchanged. |
+
+## v1.0.3
+| File | Version | Notes |
+|---|---|---|
+| data/Mythrandiir_SAM.lua | v1.02 | Kas. Sune-Ate +1 added for Sengikori (JA and WS while the buff is up). WAR v1.06 and THF v1.00 unchanged. |
+| data/Mythrandiir_SAM_Notes from AI.txt | - | Notes file now included in releases. |
+
+## v1.0.2
+| File | Version | Notes |
+|---|---|---|
+| data/Mythrandiir_SAM.lua | v1.01 | Slot-by-slot BiS pass: Oshasha's Treatise ammo in every set, Ethereal Earring in TP/DT. WAR v1.06 and THF v1.00 unchanged. |
+
+## v1.0.1
+The release now holds the whole GearSwap addon (every core file, libs, gear,
+gear_inspection, templates, beta_examples_and_information, version_history)
+so it works for someone who has never installed GearSwap. Same job files as
+v1.0.0. Personal backups, exports and notes are left out.
+
+## v1.0.0
+First combined release (job files only, replaced by v1.0.1).
+
+| File | Version | Notes |
+|---|---|---|
+| data/Shadowhammer_WAR.lua | v1.06 | WAR: Upheaval / Ukko's Fury / King's Justice / Steel Cyclone / Fell Cleave / Savage Blade sets |
+| data/Shadowhammer_THF.lua | v1.00 | THF: Rudra's Storm / Shark Bite / Evisceration / Exenterator / Aeolian Edge / Savage Blade, TH toggle, weapon cycle |
+| data/Mythrandiir_SAM.lua  | v1.00 | SAM: Store TP TP sets, STR WS set + magical WS set, Sekkanoki / Reive overlays, weapon cycle (Hachimonji / Kaja Lance / Torigashira), next-gear roadmap |

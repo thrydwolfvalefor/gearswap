@@ -1,0 +1,98 @@
+All 32 item names resolve and each piece is in a bag Myth owns. Now adding the upgrade roadmap you asked for into the file's header.
+
+I've made Mythrandiir_SAM.lua and put it in your GearSwap data folder. It uses the same commands as Shadow's THF file. Every item name matches the game's item list and is SAM gear that Myth owns. The file loaded and built all its sets cleanly in a Lua test, but it hasn't been run in game yet. The upgrade roadmap you asked for is at the top of the file. It's ordered easiest to hardest: Moonshade Earring → Fotia Gorget and Belt → two Smertrios's Mantles from Ambuscade → better rings and earrings → Nyame → Mpaca's → Samurai's Nodowa → Sakonji relic → Kasuga +2/+3 → Dojikiri Yasutsuna or Masamune.
+
+How the sets are built
+
+TP: Hachimonji turns Store TP into extra hits on auto-attacks, so the Normal set stacks Store TP. It uses Kasuga head and body, Wakido hands, legs and feet, Ocachi Gorget, Ioskeha Belt, and the Hizamaru and Rajas rings. gs c TP cycles Normal, Defense (adds damage-taken reduction) and Acc (all five Wakido pieces).
+Weapon skills: most SAM weapon skills, polearm ones included, use one STR set: all five Wakido +4 pieces (the legs give WSD+12), Rep. Plat. Medal, Karieyh Ring +1 and Ifrit Ring. Rana and Stardiver swap the Karieyh for your second Ifrit Ring. Jinpu, Koki, Kagero and Goten use Sibyl Scarf for magic attack. If Sekkanoki is up when you weapon skill, it swaps in Kasuga Kote +1. Inside a Reive it swaps in Ygnas's Resolve +1.
+gs c weapon: cycles None (default, leaves your weapons alone), Hachimonji, Kaja Lance and Torigashira, all with Tzacab Grip.
+Missing slots: Myth has no SAM cape, so nothing equips to the back slot. The Doom, Charm and Fast Cast sets are empty because he owns none of that gear. Your party still gets the "Doomed, please Cursna" message.
+
+Pull into wardrobes
+
+From safe and safe2: nothing. The only SAM-usable items there are egg helms, an Egg item, Yarak Torque and Windslicer, and the file uses none of them.
+From satchel: Rajas Ring, Torigashira, Per. Lucky Egg.
+From sack: Murky Ring, Ethereal Earring.
+From inventory (works there, but it clogs your bag): all four Kasuga +1 pieces, Ioskeha Belt, Elite Royal Collar, Rep. Plat. Medal, Ocachi Gorget, Portus Collar, Sibyl Scarf, Steelflash Earring, Flame Pearl, Infused Earring, Jukukik Feather, Oshasha's Treatise and one Ifrit Ring.
+
+Safe to drop (fully replaced for SAM)
+
+Great katanas: Atakigiri (sack), Radennotachi (inventory), Keitonotachi (satchel), Windslicer (safe2), Katayama (wardrobe 2), Mumeito (wardrobe). Hachimonji beats all of them.
+Body and head: Hime Domaru, Rheic Korazin +1 and Rheic Salade (satchel), and Usk. Hizayoroi +1 (storage).
+Belts: Swordbelt and Headlong Belt (wardrobe), Ninurta's Sash and Peiste Belt (wardrobe 2). Ioskeha Belt replaces them.
+Necks: Tlamiztli Collar (storage), Yarak Torque (safe), Beak Necklace.
+Rings: Ruby, Thundersoul, Jupiter's, Ulthalam's and Bloodbead (wardrobe 2). The "+15" on the Ifrit, Ruby and Thunder items is elemental resistance, not attack.
+Earrings: Thunder Earring (satchel), Mystique Earring.
+Weapons and ammo: Gully, Kaman, Cerberus Bow, Beetle Arrow.
+Low-level gear for other jobs: Kite Shield, Razor Axe, Peregrine, Brass Xiphos, Lilith's Rod, Seawolf Cudgel and Moonring Blade. Also Fighter's Calligae and Lorica, unless he plans to reforge WAR AF.
+
+Keep anyway
+
+Torigashira: it's how Myth gets Tachi: Fudo for now.
+Hizamaru +2 set: Wakido beats it for SAM, but it's stored on a storage slip and takes no bag space.
+Relic 75 weapons in safe2: they can still be upgraded.
+
+Many of these items are Rare/Ex, so once dropped they're gone for good.
+
+I also saved a summary of the file to the project as claude/gs-mythrandiir-sam-v1.00.md.
+
+Gs mythrandiir sam v1.00
+Document·MD 
+
+also, create a release folder and file for GearSwap with release numbers (not dates), and then populate the new version in a zip file so I can publish on Discord, including the data files for shadow and myth.. all together in one release.
+
+Fixing the WAR line in the notes to match the sets the WAR file actually has, then rebuilding the zip.
+
+I made a new releases folder in GearSwap with GearSwap v1.0.0.zip and a RELEASE_NOTES.md beside it. The zip is ready to post on Discord.
+
+What's in the zip
+
+RELEASE_NOTES.md
+data/Shadowhammer_WAR.lua (v1.06)
+data/Shadowhammer_THF.lua (v1.00)
+data/Mythrandiir_SAM.lua (v1.00)
+
+About the release notes
+
+They're numbered by release, not by date, and the next release goes on top as v1.1.0.
+They list each job file's own version and weapon skill sets, the shared commands, and how to install.
+They explain that GearSwap picks a file by its <Character>_<JOB>.lua name, so other players rename a file to their own character name to use it.
+
+The zip is laid out so people unzip it straight into Windower/addons/GearSwap/. I named the notes file RELEASE_NOTES.md so unzipping it doesn't overwrite GearSwap's own README.MD.
+
+
+============================================
+Moved these over to INV or WARDROBE
+
+Rajas Ring (satchel): the second Store TP ring in the TP set. This is the biggest miss.
+Ethereal Earring (sack): weapon skill earring, so the TP earring stays on instead.
+Murky Ring (sack): DT-10 in the Idle, DT and TP Defense sets.
+Torigashira (satchel): the weapon in the gs c weapon Trial mode.
+Per. Lucky Egg (satchel): the gs c th Treasure Hunter toggle.
+
+===========================================
+v1.0.2 notes from AI
+
+Myth's owned gear is unchanged, so the slot audit holds. I'm backing up v1.00 now and making v1.01 with the two TP improvements.
+
+Everything the SAM file uses is now in Myth's inventory or wardrobes except Per. Lucky Egg, which is still in the satchel. It only matters for the gs c th Treasure Hunter toggle, so move it if you want that to work.
+
+Best-in-slot check: I compared every slot against all the SAM gear Myth owns in every bag, including the Hizamaru set on his storage slip. Two TP slots could do better, so I made v1.01:
+
+Ammo: Oshasha's Treatise (Accuracy+5, Attack+5, WSD+3) is now in every set, replacing Jukukik Feather (DEX+4, Accuracy+4). His accuracy is already more than he needs, and he no longer swaps ammo for weapon skills.
+TP and DT right ear: Ethereal Earring (Attack+5) replaces Thunder Pearl (DEX+3).
+
+Everything else is already his best piece. That covers all of the TP set, all of the weapon skill set, and the DT and Idle sets.
+
+A correction to what I said last time: don't swap in Kasuga Haidate +1. Wakido Haidate +4 has the same Store TP+9 plus Accuracy+59 and Attack+45. The TP set is also already at 29% gear haste, over the 25% cap, so extra haste does nothing.
+
+One optional retrieval: Hiza. Haramaki +2 and Hizamaru Kote +2 from storage slip 23 would add about 25 Attack each to weapon skills. They would also break the Wakido set's accuracy bonus. The gain is small, so I left them out and he doesn't need to pull them.
+
+Files
+
+v1.00 is backed up in GearSwap/data/backups.
+The new file passed a Lua load test. Its changes are noted at the bottom of the version block in the header.
+GearSwap v1.0.2.zip with the full addon is in the releases folder, and the older zips moved to releases/old.
+
+Do //gs reload on Myth to pick up v1.01. After a session I can rerun the before-and-after damage comparison.
