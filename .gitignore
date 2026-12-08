@@ -12,3 +12,6 @@ gear/Zaenon*
 old/*
 temp/*
 backup/*
+# Mark: never commit these (findAll export sharing / upload token)
+github_token.txt
+data/export_findall/

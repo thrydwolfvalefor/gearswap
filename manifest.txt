@@ -1,5 +1,5 @@
-version=1.0.14
-file=189 08bb43e6 .gitignore
+version=1.0.15
+file=295 e0df69ca .gitignore
 file=3434 9341228f assertion.lua
 file=407 144978fe auto_defense.lua
 file=2476 f1646087 beta_examples_and_information/Advanced sets tables.txt
@@ -60,7 +60,7 @@ file=26192 1521eb74 gear_inspection.lua
 file=1506 fea65413 gear_inspection/gear_stats.lua
 file=523 e9c57a69 gear_inspection/set_bonuses.lua
 file=12986 54c60f61 gearswap.lua
-file=18072 3d59516d gs_update.lua
+file=30675 0070fd50 gs_update.lua
 file=53448 e389d6d6 helper_functions.lua
 file=16177 db027915 libs/closetCleaner.lua
 file=14787 da0628a3 libs/Modes.lua
