@@ -2,7 +2,7 @@ include('organizer-lib')
 
 --[[
 ============================================================
-SHADOWHAMMER_THF GearSwap file v1.04
+SHADOWHAMMER_THF GearSwap file v1.05
 v1.00 First THF file, built from Shadowhammer_WAR.lua v1.06 (same layout and
       commands: gs c TP / DT / charm / doom / unlock). Sets from a scan of
       Shadowhammer's THF gear (findAll, 2026-11-23). Added for THF:
@@ -44,6 +44,16 @@ v1.04 Full Skulker's +1 set (//find 2026-12-01 afternoon): Skulk. Armlets +1
       against Pillager's +4 / Plun. Poulaines +1, more than its "Augments
       Triple Attack" set bonus can return. Used for: Sneak Attack WS hands,
       Despoil, Conspirator, Accomplice / Collaborator, TH feet.
+v1.05 WS cape (Toutatis's Cape, 2 owned now) and Skulker's Bonnet +2 (picked up
+      2026-12-12; TA+5, Acc/Atk+51, Accomplice/Collaborator+18, Haste+8).
+        * Bonnet +2 -> TP.Normal head, Accomplice, Collaborator. Not in WS sets
+          (Pill. Bonnet +4 has WSD+9; Mummu Bonnet +2 has crit rate).
+        * New Cape_WS variable (top of get_sets) is the DEX/WSD cape for Rudra's
+          Storm, Shark Bite, Evisceration / default WS and Aeolian Edge. Exenterator
+          (AGI) keeps the TP cape; Savage Blade (STR/MND) keeps Alabaster Mantle.
+          //findall can't see augments, so Cape_WS is still the plain name --
+          paste the cape's full augments line there (//gs export) so GearSwap
+          picks the right one of the two capes.
 
 ============================================================
 
@@ -61,6 +71,7 @@ ammo:       Aurgelmir Orb (STP+4), Voluspa Tathlum (Acc/Atk+10), Oshasha's Treat
             Per. Lucky Egg (TH+1)
 
 head="Pill. Bonnet +4",        -- WSD+9 crit dmg+5 Acc+63 Haste+8
+head="Skulker's Bonnet +2",    -- TA+5 Acc/Atk+51 Accomplice/Collaborator+18 Haste+8 (v1.05)
 head="Skulker's Bonnet +1",    -- TA+4 Accomplice/Collaborator+15%
 body="Skulker's Vest +1",      -- Augments Conspirator, Dagger skill+28 (iLvl 119)
 hands="Skulk. Armlets +1",     -- "Sneak Attack"+25 Acc+22 Atk+25 DEX+40 (iLvl 119)
@@ -104,14 +115,19 @@ xxx_ear="Moonshade Earring", "Odr Earring" (DEX+10 crit+5), "Cessance Earring", 
 xxx_ring="Chirich Ring +1", "Chirich Ring", "Karieyh Ring +1" (WSD+4), "Moonbeam Ring",
          "Defending Ring", "Murky Ring", "Saida Ring", "Unyielding Ring", "Warp Ring"
 
-back="Toutatis's Cape",        -- augments not known yet (findAll doesn't store them):
-                                  replace with the full augments line from //gs export
+back="Toutatis's Cape",        -- x2 (TP cape + WS cape). augments not known yet (findAll doesn't store them):
+                                  put the WS cape's augments line in Cape_WS below (from //gs export)
 back="Alabaster Mantle",       -- WSD+11
 
 ============================================================
 --]]
 
 function get_sets()
+
+    -- DEX/WSD cape for the WS sets. Both capes are "Toutatis's Cape", so GearSwap
+    -- can't tell them apart by name -- replace with the full augments line, e.g.
+    --   Cape_WS = { name="Toutatis's Cape", augments={...}}
+    Cape_WS = "Toutatis's Cape"
 
 
     -- Weapon sets. 'None' never touches main/sub (default): AutoAttack's Dread
@@ -148,8 +164,8 @@ function get_sets()
     sets.JA.Mug          = {head="Plun. Bonnet +1"}
     sets.JA.Despoil      = {legs="Skulk. Culottes +1", feet="Skulk. Poulaines +1"}
     sets.JA.Conspirator  = {body="Skulker's Vest +1"}
-    sets.JA.Accomplice   = {head="Skulker's Bonnet +1"}
-    sets.JA.Collaborator = {head="Skulker's Bonnet +1"}
+    sets.JA.Accomplice   = {head="Skulker's Bonnet +2"}
+    sets.JA.Collaborator = {head="Skulker's Bonnet +2"}
     sets.Enmity = {
         head="Plun. Bonnet +1",
         body="Plunderer's Vest +1",
@@ -219,7 +235,7 @@ function get_sets()
 
     sets.TP.Normal = {
         ammo="Aurgelmir Orb",
-        head="Skulker's Bonnet +1",
+        head="Skulker's Bonnet +2",
         body="Pill. Vest +4",
         hands="Pill. Armlets +4",
         legs="Pill. Culottes +4",
@@ -278,7 +294,7 @@ function get_sets()
         right_ear="Moonshade Earring",
         left_ring="Karieyh Ring +1",
         right_ring="Moonbeam Ring",
-        back="Toutatis's Cape",
+        back=Cape_WS,
     }
 
     -- Rudra's Storm: 1 hit, DEX 80%, weapon skill damage. Sneak Attack makes it
@@ -296,7 +312,7 @@ function get_sets()
         right_ear="Moonshade Earring",
         left_ring="Karieyh Ring +1",   -- WSD+4
         right_ring="Moonbeam Ring",
-        back="Alabaster Mantle",       -- WSD+11 (swap to a DEX/WSD Toutatis's Cape once you have one)
+        back=Cape_WS,                 -- WS cape (v1.05); was Alabaster Mantle WSD+11
     }
 
     -- Shark Bite: 2 hits, DEX 40% AGI 40%, weapon skill damage
@@ -336,11 +352,12 @@ function get_sets()
         right_ear="Moonshade Earring",
         left_ring="Karieyh Ring +1",
         right_ring="Moonbeam Ring",
-        back="Toutatis's Cape",
+        back=Cape_WS,
     }
 
     -- Savage Blade (Naegling): STR 50% MND 50%, weapon skill damage
     sets.WS["Savage Blade"] = set_combine(sets.WS["Rudra's Storm"], {
+        back="Alabaster Mantle",       -- WSD+11 (STR/MND WS: not the DEX WS cape)
         neck="Rep. Plat. Medal",       -- STR+10 Attack+30
         waist="Sailfi Belt +1",
     })

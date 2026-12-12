@@ -2,7 +2,7 @@ include('organizer-lib')
 
 --[[
 ============================================================
-SHADOWHAMMER_WAR GearSwap file v1.08
+SHADOWHAMMER_WAR GearSwap file v1.09
 v1.01 Reorganized the created Version section and ALL GEAR section to the top.
 v1.02 Added 3 pieces of Revelation gear (head, body, hands)
 v1.03 Added the rest of DOOM set, and DOOM status lockouts
@@ -21,6 +21,9 @@ v1.08 Got Boii Mufflers +2, Cuisses +2, Calligae +1 (replace the +1 Mufflers/Cui
       Cuisses +2 (Haste+8, DA+7, Phys dmg limit+7%) -> TP.Normal, Upheaval, Fell Cleave,
       King's Justice. Calligae +1 -> JA.Retaliation. TP.Normal feet stay Flam. Gambieras +2
       (Boii Calligae +1 would push gear Haste past the 25% cap).
+v1.09 Got Boii Calligae +2 (last Empyrean +2 piece; replaces Calligae +1). Calligae +2 ->
+      JA.Retaliation (Retaliation+28), DT and TP.Defense feet (DT-9% vs Revelation Sab. -5%).
+      TP.Normal feet stay Flam. Gambieras +2 (DA+6/STP+6, Haste cap); Idle keeps Hermes' Sandals.
 
 ============================================================
 
@@ -72,7 +75,7 @@ feet="Flam. Gambieras +2",
 feet="Sulev. Leggings +2",
 feet="Hermes' Sandals",
 feet="Revelation Sab.",
-feet="Boii Calligae +1",
+feet="Boii Calligae +2",
 
 neck={ name="War. Beads +2", augments={'Path: A',}},
 neck="Fotia Gorget",
@@ -143,7 +146,7 @@ function get_sets()
 	}
     sets.JA.Retaliation = {
 		hands="Pumm. Mufflers +4",
-		feet="Boii Calligae +1",		-- Retaliation+25
+		feet="Boii Calligae +2",		-- Retaliation+28
 	}	
     sets.JA['Blood Rage'] = {
 		body="Boii Lorica +2",		-- Blood Rage duration +36
@@ -190,7 +193,7 @@ function get_sets()
         body="Boii Lorica +2",
         hands="Revelation Gaunt.",
         legs="Revelation Brais",
-        feet="Revelation Sab.",
+        feet="Boii Calligae +2",
 		neck={ name="War. Beads +2", augments={'Path: A',}},
         waist="Audumbla Sash",
 		left_ear="Alabaster Earring",
@@ -219,7 +222,7 @@ function get_sets()
         body="Agoge Lorica +4",
         hands="Flam. Manopolas +2",
         legs="Boii Cuisses +2",
-        -- feet="Boii Calligae +1",	-- skipped: gear Haste would exceed the 25% cap with Boii Mask/Cuisses
+        -- feet="Boii Calligae +2",	-- skipped: gear Haste would exceed the 25% cap; Gambieras keep DA+6/STP+6
         feet="Flam. Gambieras +2",
         neck={ name="War. Beads +2", augments={'Path: A',}},
         waist="Sailfi Belt +1",
@@ -234,7 +237,7 @@ function get_sets()
 		body="Boii Lorica +2",
 		hands="Revelation Gaunt.",
 		legs="Revelation Brais",
-		feet="Revelation Sab.",
+		feet="Boii Calligae +2",
 		neck={ name="War. Beads +2", augments={'Path: A',}},
 		waist="Sailfi Belt +1",
         left_ear="Alabaster Earring",

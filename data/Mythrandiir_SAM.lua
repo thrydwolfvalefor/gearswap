@@ -2,7 +2,7 @@ include('organizer-lib')
 
 --[[
 ============================================================
-MYTHRANDIIR_SAM GearSwap file v1.08
+MYTHRANDIIR_SAM GearSwap file v1.09
 v1.00 First SAM file for Mythrandiir, built on the same layout as
       Shadowhammer_THF.lua v1.00 (same commands: gs c TP / DT / charm /
       doom / unlock / weapon / th). Sets from a scan of Mythrandiir's
@@ -102,6 +102,17 @@ v1.08 New gear: Kasuga Kabuto +2 (STP+11 DT-9 Acc/Atk+51 STR+31) - the last
         - WS head stays Wakido Kabuto +4 (STR+37 vs +31; Atk is only 5 lower).
         - Idle head stays Wakido Kabuto +4 (Regain+4 builds TP between pulls).
         - No longer used: Kasuga Kabuto +1, Hizamaru Ring, Rajas Ring.
+v1.09 New gear: Kasuga Earring +1 (right ear only; STP+8, Skillchain Bonus+6, augments
+      Acc+11 M.Acc+11 WSD+2%) and Smertrios's Mantle x2 (Ambuscade). Both capes share a
+      name, so they are named with their exact augments (Capes.TP / Capes.WS below).
+        - TP sets (Normal / Defense / Acc): right ear Kasuga Earring +1 (was Ethereal,
+          Atk+5); back = TP cape (DEX+20 Acc/Atk+20 Acc+10 STP+10 PDT-10).
+          Store TP 59 -> 77 (+8 ear, +10 cape).
+        - WS sets: back = WS cape (STR+29 Acc/Atk+20 WSD+10% PDT-10); right ear Kasuga
+          Earring +1 (WSD+2%, Skillchain Bonus+6) and Moonshade moved to the left ear
+          (Flame Pearl out). Rana: left ear Ethereal (TP only changes Rana's accuracy).
+        - DT and Idle: back = TP cape (PDT-10). DT set is now DT-47 + PDT-10.
+        - No longer used: Flame Pearl.
 
 ============================================================
 
@@ -155,7 +166,9 @@ xxx_ring="Chirich Ring +1" x2 (STP+6 Acc+10 Regen+2),
          "Karieyh Ring +1" (WSD+4 Regain+5), "Ifrit Ring" (STR+8), "Ramuh Ring" (DEX+8),
          "Murky Ring" (DT-10), "Warp Ring"
 
-back:       nothing useful yet -- get Smertrios's Mantle x2 (Ambuscade)
+back="Smertrios's Mantle" (TP)  -- DEX+20 Acc/Atk+20 Acc+10 STP+10 PDT-10
+back="Smertrios's Mantle" (WS)  -- STR+29 Acc/Atk+20 WSD+10% PDT-10
+right_ear="Kasuga Earring +1"   -- STP+8 Skillchain Bonus+6 Acc+11 M.Acc+11 WSD+2% (right ear only)
 
 ============================================================
 NEXT GEAR TO GET (easiest -> hardest)
@@ -163,12 +176,12 @@ NEXT GEAR TO GET (easiest -> hardest)
  1. [DONE v1.03] Moonshade Earring -- TP Bonus +250 in every WS set.
  2. [DONE v1.04 belt, v1.06 gorget] Fotia Gorget + Fotia Belt   -- Auction House. fTP carries to every hit:
                                    neck/waist for Rana / Stardiver / Gekko.
- 3. Smertrios's Mantle x2       -- Ambuscade capes (no SAM back today):
+ 3. [DONE v1.09] Smertrios's Mantle x2 -- Ambuscade capes:
                                    TP: DEX+20 Acc/Atk+20 Acc+10 "Store TP"+10 PDT-10
                                    WS: STR+20 Acc/Atk+20 STR+10 WSD+10% PDT-10
  4. [Chirich +1 x2 done v1.08] Rings: Chirich Ring +1 x2 (STP/Acc, TP set), Defending Ring (DT-10),
     Epaminondas's Ring (WSD+5, replaces Ifrit Ring in sets.WS)
- 5. Earrings: Dedition / Telos (STP), Thrud Earring (STR WSD),
+ 5. [Kasuga Earring +1 done v1.09] Earrings: Dedition / Telos (STP), Thrud Earring (STR WSD),
     Schere Earring (Odyssey, DA/STR) -- replace the Pearls and Steelflash
  6. Nyame set (Odyssey Sheol Gaol, 5 pcs) -- top WS armour for single-hit
     STR WSs plus DT-7 each; becomes sets.WS and most of sets.DT
@@ -184,6 +197,12 @@ NEXT GEAR TO GET (easiest -> hardest)
 --]]
 
 function get_sets()
+
+    -- Ambuscade capes: same name, told apart by their augments (copied from //gs export)
+    Capes = {}
+    Capes.TP = { name="Smertrios's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','Accuracy+10','"Store TP"+10','Phys. dmg. taken-10%',}}
+    Capes.WS = { name="Smertrios's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+9','Weapon skill damage +10%','Phys. dmg. taken-10%',}}
+    Kasuga_Ear = { name="Kasuga Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+11','Mag. Acc.+11','Weapon skill damage +2%',}}
 
     -- Weapon sets. 'None' never touches main/sub (default): AutoAttack's weapon
     -- swaps and Magian trial weapons stay as you set them. gs c weapon cycles them.
@@ -207,6 +226,7 @@ function get_sets()
         right_ear="Steelflash Earring",
         left_ring="Murky Ring",        -- DT-10
         right_ring="Karieyh Ring +1",  -- Regain+5
+        back=Capes.TP,                 -- PDT-10
     }
 
     -- Job Ability Sets
@@ -254,8 +274,9 @@ function get_sets()
         waist="Ioskeha Belt",
         left_ear="Steelflash Earring",
         right_ear="Ethereal Earring",
-        left_ring="Murky Ring",        -- DT-10 (set total DT-47)
+        left_ring="Murky Ring",        -- DT-10 (set total DT-47, plus PDT-10 from the cape)
         right_ring="Chirich Ring +1",  -- Regen+2
+        back=Capes.TP,                 -- PDT-10
     }
 
     -- Fast Casting set (none owned)
@@ -266,7 +287,7 @@ function get_sets()
     sets.TP = {}
     TP_mode = 'Normal'
 
-    -- Normal: max Store TP (STP+59; Hachimonji converts STP to multi-hits). DT-32 built in.
+    -- Normal: max Store TP (STP+77; Hachimonji converts STP to multi-hits). DT-32 + PDT-10 built in.
     sets.TP.Normal = {
         ammo="Oshasha's Treatise",
         head="Kasuga Kabuto +2",       -- STP+11 DT-9
@@ -277,9 +298,10 @@ function get_sets()
         neck="Ocachi Gorget",          -- STP+5
         waist="Ioskeha Belt",          -- DA+8 Haste+7
         left_ear="Steelflash Earring", -- STP+1 Acc+8
-        right_ear="Ethereal Earring",  -- Atk+5
+        right_ear=Kasuga_Ear,          -- STP+8 Acc+11
         left_ring="Chirich Ring +1",   -- STP+6 Acc+10
         right_ring="Chirich Ring +1",  -- STP+6 Acc+10
+        back=Capes.TP,                 -- STP+10 DEX+20 Acc/Atk+20 PDT-10
     }
     sets.TP.Defense = set_combine(sets.TP.Normal, {
         neck="Elite Royal Collar",     -- DT-5 (total DT-47)
@@ -305,10 +327,11 @@ function get_sets()
         feet="Kas. Sune-Ate +2",       -- Atk+60 PDL+7% Sengikori+12
         neck="Fotia Gorget",           -- fTP+25/256, WS accuracy
         waist="Fotia Belt",            -- fTP+25/256, WS accuracy (every SAM WS)
-        left_ear="Flame Pearl",        -- STR+3
-        right_ear="Moonshade Earring", -- TP Bonus +250
+        left_ear="Moonshade Earring",  -- TP Bonus +250
+        right_ear=Kasuga_Ear,          -- WSD+2% Skillchain Bonus+6
         left_ring="Karieyh Ring +1",   -- WSD+4 WS Acc+10
         right_ring="Ifrit Ring",       -- STR+8
+        back=Capes.WS,                 -- STR+29 WSD+10%
     }
 
     -- Single-hit STR WSs (WSD matters most): use the default set
@@ -322,7 +345,7 @@ function get_sets()
 
     -- Multi-hit STR WSs (Rana 3 hits, Stardiver 4 hits): WSD only on the first
     -- hit, so trade the Karieyh for STR. Rana: TP only changes accuracy -> Ethereal over Moonshade.
-    sets.WS["Tachi: Rana"] = set_combine(sets.WS, {left_ring="Ifrit Ring", right_ear="Ethereal Earring"})
+    sets.WS["Tachi: Rana"] = set_combine(sets.WS, {left_ring="Ifrit Ring", left_ear="Ethereal Earring"})
     sets.WS["Stardiver"]   = set_combine(sets.WS, {left_ring="Ifrit Ring"})
 
     -- Ageha / Hobaku: landing the effect matters (magic accuracy) -> Wakido already has it

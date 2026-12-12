@@ -18,6 +18,14 @@ Each job file keeps its own version history in its header block.
 
 ---
 
+## v1.0.19
+| File | Version | Notes |
+|---|---|---|
+| data/Mythrandiir_SAM.lua | v1.09 | Kasuga Earring +1 (right ear: TP sets and WS sets; Moonshade moves to the left ear in WS) and both Smertrios's Mantles: TP cape (STP+10) in TP / DT / Idle, WS cape (STR+29, WSD+10%) in every WS set. Capes are named by their augments. |
+| data/Shadowhammer_WAR.lua | v1.09 | Boii Calligae +2: Retaliation, DT and TP.Defense feet. |
+| data/Shadowhammer_THF.lua | v1.05 | Second Toutatis's Cape (WS cape) and Skulker's Bonnet +2 (TP head, Accomplice, Collaborator). |
+| gearswap.lua | 1.0.19 | Version = release number. |
+
 ## v1.0.18
 One version number everywhere: the version Windower's console shows when GearSwap loads ("Addon: GearSwap (author: Byrth, version: ...)") is now the release number, the same one used here and by `//gs update`. Earlier releases still showed Byrth's original 0.940.
 
