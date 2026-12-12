@@ -18,6 +18,12 @@ Each job file keeps its own version history in its header block.
 
 ---
 
+## v1.0.20
+| File | Version | Notes |
+|---|---|---|
+| data/Shadowhammer_THF.lua | v1.06 | Both Toutatis's Capes named by augments. WS cape = DEX+20 / Acc+20 Atk+20 / DEX+10 / WSD+10% / PDT-10% (from //gs export). TP cape = the other one, found by its augments when the file loads (or by wardrobe if it has none); chat says which. Fixes the WS cape staying on for TP / idle / DT after a weapon skill. `gs c capes` shows both. |
+| gearswap.lua | 1.0.20 | Version = release number. |
+
 ## v1.0.19
 | File | Version | Notes |
 |---|---|---|

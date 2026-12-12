@@ -2,7 +2,7 @@ include('organizer-lib')
 
 --[[
 ============================================================
-SHADOWHAMMER_THF GearSwap file v1.05
+SHADOWHAMMER_THF GearSwap file v1.06
 v1.00 First THF file, built from Shadowhammer_WAR.lua v1.06 (same layout and
       commands: gs c TP / DT / charm / doom / unlock). Sets from a scan of
       Shadowhammer's THF gear (findAll, 2026-11-23). Added for THF:
@@ -54,6 +54,20 @@ v1.05 WS cape (Toutatis's Cape, 2 owned now) and Skulker's Bonnet +2 (picked up
           //findall can't see augments, so Cape_WS is still the plain name --
           paste the cape's full augments line there (//gs export) so GearSwap
           picks the right one of the two capes.
+v1.06 Both Toutatis's Capes named by augments (Mark, 2026-12-12: WS cape
+      exported with //gs export). With a plain name GearSwap keeps whichever
+      Toutatis's Cape is already on, so after a WS the WS cape stayed on for
+      TP / idle / DT.
+        * Cape_WS = the exported line: DEX+20, Acc+20 Atk+20, DEX+10, WSD+10%,
+          PDT-10%.
+        * Cape_TP = the other Toutatis's Cape, found at load: tp_cape() reads
+          its augments from your inventory / wardrobes (GearSwap's own extdata)
+          and names it by them. Chat shows "GearSwap: TP cape = ..." on load.
+          If it has no augments it is told apart by its wardrobe instead
+          (move the two capes to different wardrobes); if it can't be told
+          apart, chat says so. gs c capes shows both again.
+        * Idle, DT, TP (Normal / Defense / Acc) and Exenterator use Cape_TP.
+          WS sets that used Cape_WS keep it.
 
 ============================================================
 
@@ -115,19 +129,72 @@ xxx_ear="Moonshade Earring", "Odr Earring" (DEX+10 crit+5), "Cessance Earring", 
 xxx_ring="Chirich Ring +1", "Chirich Ring", "Karieyh Ring +1" (WSD+4), "Moonbeam Ring",
          "Defending Ring", "Murky Ring", "Saida Ring", "Unyielding Ring", "Warp Ring"
 
-back="Toutatis's Cape",        -- x2 (TP cape + WS cape). augments not known yet (findAll doesn't store them):
+back="Toutatis's Cape",        -- x2: WS cape (DEX+20 Acc/Atk+20 DEX+10 WSD+10% PDT-10%) + TP cape (found by augments at load, v1.06)
                                   put the WS cape's augments line in Cape_WS below (from //gs export)
 back="Alabaster Mantle",       -- WSD+11
 
 ============================================================
 --]]
 
+-- v1.06: find the Toutatis's Cape that is NOT the WS cape and name it by its
+-- augments (or by its wardrobe if it has none), so GearSwap can tell the two
+-- apart. Uses GearSwap's own extdata (gearswap.extdata); never errors.
+TOUTATIS_ID = 26251
+TP_cape_note = nil
+function tp_cape()
+    local plain = "Toutatis's Cape"
+    local ok, result = pcall(function()
+        local ext = gearswap and gearswap.extdata
+        local items = windower.ffxi.get_items()
+        if not ext or not items then return nil end
+        local found = {}
+        for _, bag in ipairs({'inventory', 'wardrobe', 'wardrobe2', 'wardrobe3', 'wardrobe4',
+                              'wardrobe5', 'wardrobe6', 'wardrobe7', 'wardrobe8'}) do
+            for _, it in ipairs(type(items[bag]) == 'table' and items[bag] or {}) do
+                if type(it) == 'table' and it.id == TOUTATIS_ID then
+                    local d = ext.decode(it) or {}
+                    local aug = {}
+                    for _, a in ipairs(type(d.augments) == 'table' and d.augments or {}) do
+                        if type(a) == 'string' and a ~= '' and a ~= 'none' then aug[#aug + 1] = a end
+                    end
+                    found[#found + 1] = {bag = bag, aug = aug,
+                        ws = #aug > 0 and ext.compare_augments(Cape_WS.augments, aug) or false}
+                end
+            end
+        end
+        local ws_bag
+        for _, c in ipairs(found) do if c.ws then ws_bag = c.bag end end
+        for _, c in ipairs(found) do
+            if not c.ws then
+                if #c.aug > 0 then
+                    TP_cape_note = 'TP cape = ' .. table.concat(c.aug, ', ')
+                    return {name = plain, augments = c.aug}
+                elseif c.bag ~= ws_bag then
+                    TP_cape_note = 'TP cape = the unaugmented one in ' .. c.bag
+                    return {name = plain, bag = c.bag}
+                else
+                    TP_cape_note = 'TP cape has no augments and is in the same wardrobe as the WS cape (' ..
+                        c.bag .. ') -- move one of them to another wardrobe and //gs reload'
+                    return nil
+                end
+            end
+        end
+        TP_cape_note = (#found == 0) and 'no Toutatis\'s Cape found in your bags yet -- //gs reload once they load'
+            or 'only the WS cape was found -- TP sets use it too'
+        return nil
+    end)
+    if ok and result then return result end
+    if not ok then TP_cape_note = 'TP cape check failed: ' .. tostring(result) end
+    return plain
+end
+
 function get_sets()
 
-    -- DEX/WSD cape for the WS sets. Both capes are "Toutatis's Cape", so GearSwap
-    -- can't tell them apart by name -- replace with the full augments line, e.g.
-    --   Cape_WS = { name="Toutatis's Cape", augments={...}}
-    Cape_WS = "Toutatis's Cape"
+    -- v1.06: both capes are "Toutatis's Cape", so each is named by its augments.
+    -- WS cape from //gs export (2026-12-12):
+    Cape_WS = { name="Toutatis's Cape", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','Weapon skill damage +10%','Phys. dmg. taken-10%',}}
+    -- TP cape: the other Toutatis's Cape, read from your bags (see tp_cape())
+    Cape_TP = tp_cape()
 
 
     -- Weapon sets. 'None' never touches main/sub (default): AutoAttack's Dread
@@ -153,7 +220,7 @@ function get_sets()
         right_ear="Eabani Earring",
         left_ring="Defending Ring",
         right_ring="Warp Ring",
-        back="Toutatis's Cape",
+        back=Cape_TP,
     }
 
     -- Job Ability Sets
@@ -220,7 +287,7 @@ function get_sets()
         right_ear="Eabani Earring",
         left_ring="Defending Ring",   -- DT-10
         right_ring="Murky Ring",      -- DT-10
-        back="Toutatis's Cape",
+        back=Cape_TP,
     }
 
     -- Fast Casting set
@@ -246,7 +313,7 @@ function get_sets()
         right_ear="Brutal Earring",
         left_ring="Chirich Ring +1",
         right_ring="Moonbeam Ring",
-        back="Toutatis's Cape",
+        back=Cape_TP,
     }
     sets.TP.Defense = {
         ammo="Aurgelmir Orb",
@@ -261,7 +328,7 @@ function get_sets()
         right_ear="Cessance Earring",
         left_ring="Defending Ring",
         right_ring="Moonbeam Ring",
-        back="Toutatis's Cape",
+        back=Cape_TP,
     }
     sets.TP.Acc = {
         ammo="Voluspa Tathlum",
@@ -276,7 +343,7 @@ function get_sets()
         right_ear="Cessance Earring",
         left_ring="Chirich Ring +1",
         right_ring="Chirich Ring",
-        back="Toutatis's Cape",
+        back=Cape_TP,
     }
 
     -- Weapon Skill Sets, first one is the default if not specified below
@@ -335,7 +402,7 @@ function get_sets()
         right_ear="Moonshade Earring",
         left_ring="Karieyh Ring +1",
         right_ring="Moonbeam Ring",
-        back="Toutatis's Cape",
+        back=Cape_TP,
     }
 
     -- Aeolian Edge: magical (DEX 40% INT 40%), magic attack bonus
@@ -362,6 +429,8 @@ function get_sets()
         waist="Sailfi Belt +1",
     })
 
+    -- v1.06: say which TP cape was found
+    if TP_cape_note then windower.add_to_chat(8, 'GearSwap: ' .. TP_cape_note) end
 end
 
 -- v1.01: a ranged weapon (pulling) keeps whatever ammo is in; with the range
@@ -475,6 +544,14 @@ function self_command(command)
         end
         windower.add_to_chat(8, 'TP mode: ' .. TP_mode)
         equip_set(get_current_set())
+    elseif command == 'CAPES' then
+        -- v1.06: look for the TP cape again and show both
+        Cape_TP = tp_cape()
+        windower.add_to_chat(8, 'GearSwap: WS cape = ' .. table.concat(Cape_WS.augments, ', '))
+        windower.add_to_chat(8, 'GearSwap: ' .. tostring(TP_cape_note))
+        local cape_sets = {sets.Idle, sets.DT, sets.TP.Normal, sets.TP.Defense, sets.TP.Acc, sets.WS['Exenterator']}
+        for _, st in ipairs(cape_sets) do if st then st.back = Cape_TP end end
+        if player.status == 'Engaged' then equip_set(get_current_set()) else equip_set(sets.Idle) end
     elseif command == 'TH' then
         -- Treasure Hunter gear on/off in the engaged set
         TH_on = not TH_on
