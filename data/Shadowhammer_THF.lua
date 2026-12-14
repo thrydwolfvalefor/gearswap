@@ -2,7 +2,7 @@ include('organizer-lib')
 
 --[[
 ============================================================
-SHADOWHAMMER_THF GearSwap file v1.06
+SHADOWHAMMER_THF GearSwap file v1.07
 v1.00 First THF file, built from Shadowhammer_WAR.lua v1.06 (same layout and
       commands: gs c TP / DT / charm / doom / unlock). Sets from a scan of
       Shadowhammer's THF gear (findAll, 2026-11-23). Added for THF:
@@ -68,6 +68,15 @@ v1.06 Both Toutatis's Capes named by augments (Mark, 2026-12-12: WS cape
           apart, chat says so. gs c capes shows both again.
         * Idle, DT, TP (Normal / Defense / Acc) and Exenterator use Cape_TP.
           WS sets that used Cape_WS keep it.
+v1.07 Skulker's Vest +2 (//find 2026-12-14; the Vest +1 is gone): WSD+8%,
+      Acc/Atk+54, STR+35 DEX+46, Dagger skill+33.
+        * Rudra's Storm body (so Shark Bite and Savage Blade too, which build
+          on it) and Aeolian Edge body: was Pill. Vest +4 (crit dmg+6, TA+7,
+          no WSD) -- WSD+8% counts on every single-hit / magical WS.
+        * Conspirator: Vest +2 (was the Vest +1, no longer owned).
+        * Unchanged: TP / idle / DT keep Pill. Vest +4 (TA+7, Acc+70);
+          Evisceration and Exenterator keep Mummu Jacket +2 (crit rate+9,
+          Mummu set bonus).
 
 ============================================================
 
@@ -87,7 +96,7 @@ ammo:       Aurgelmir Orb (STP+4), Voluspa Tathlum (Acc/Atk+10), Oshasha's Treat
 head="Pill. Bonnet +4",        -- WSD+9 crit dmg+5 Acc+63 Haste+8
 head="Skulker's Bonnet +2",    -- TA+5 Acc/Atk+51 Accomplice/Collaborator+18 Haste+8 (v1.05)
 head="Skulker's Bonnet +1",    -- TA+4 Accomplice/Collaborator+15%
-body="Skulker's Vest +1",      -- Augments Conspirator, Dagger skill+28 (iLvl 119)
+body="Skulker's Vest +2",      -- WSD+8% Acc/Atk+54 STR+35 DEX+46 Dagger skill+33, Augments Conspirator (v1.07)
 hands="Skulk. Armlets +1",     -- "Sneak Attack"+25 Acc+22 Atk+25 DEX+40 (iLvl 119)
 legs="Skulk. Culottes +1",     -- "Despoil"+9 crit rate+5 (iLvl 119)
 head="Mummu Bonnet +2",        -- crit rate+5 DEX+39
@@ -230,7 +239,7 @@ function get_sets()
     sets.JA.Hide         = {body="Pill. Vest +4"}
     sets.JA.Mug          = {head="Plun. Bonnet +1"}
     sets.JA.Despoil      = {legs="Skulk. Culottes +1", feet="Skulk. Poulaines +1"}
-    sets.JA.Conspirator  = {body="Skulker's Vest +1"}
+    sets.JA.Conspirator  = {body="Skulker's Vest +2"}
     sets.JA.Accomplice   = {head="Skulker's Bonnet +2"}
     sets.JA.Collaborator = {head="Skulker's Bonnet +2"}
     sets.Enmity = {
@@ -369,7 +378,7 @@ function get_sets()
     sets.WS["Rudra's Storm"] = {
         ammo="Oshasha's Treatise",     -- WSD+3
         head="Pill. Bonnet +4",        -- WSD+9 crit dmg+5
-        body="Pill. Vest +4",          -- crit dmg+6 TA+7
+        body="Skulker's Vest +2",      -- WSD+8% Acc/Atk+54 (v1.07; was Pill. Vest +4)
         hands="Pill. Armlets +4",      -- crit dmg+4 DEX+50
         legs="Pill. Culottes +4",      -- crit dmg+5 TA+5
         feet="Pill. Poulaines +4",     -- DEX+39 Acc+62
@@ -409,7 +418,7 @@ function get_sets()
     sets.WS["Aeolian Edge"] = {
         ammo="Voluspa Tathlum",
         head="Pill. Bonnet +4",
-        body="Pill. Vest +4",
+        body="Skulker's Vest +2",      -- WSD+8% (v1.07; was Pill. Vest +4)
         hands="Leyline Gloves",        -- MAB+15
         legs="Pill. Culottes +4",
         feet="Pill. Poulaines +4",

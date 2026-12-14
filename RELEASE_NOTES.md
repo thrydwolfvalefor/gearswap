@@ -18,6 +18,12 @@ Each job file keeps its own version history in its header block.
 
 ---
 
+## v1.0.21
+| File | Version | Notes |
+|---|---|---|
+| data/Shadowhammer_THF.lua | v1.07 | Skulker's Vest +2 (WSD+8%, Acc/Atk+54): body for Rudra's Storm, Shark Bite, Savage Blade and Aeolian Edge (was Pill. Vest +4), and Conspirator (was the Vest +1, no longer owned). TP / idle / DT keep Pill. Vest +4; Evisceration / Exenterator keep Mummu Jacket +2. |
+| gearswap.lua | 1.0.21 | Version = release number. |
+
 ## v1.0.20
 | File | Version | Notes |
 |---|---|---|
