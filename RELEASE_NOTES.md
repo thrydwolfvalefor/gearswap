@@ -18,6 +18,12 @@ Each job file keeps its own version history in its header block.
 
 ---
 
+## v1.0.23
+| File | Version | Notes |
+|---|---|---|
+| data/Shadowhammer_THF.lua | v1.08 | Plunderer's relic augments (from the findAll gear log): Feint -> Plun. Culottes +1, Steal adds Plun. Bonnet +1 (Aura Steal), Perfect Dodge -> Plun. Armlets +2, Assassin's Charge -> Plun. Poulaines +1. |
+| gearswap.lua | 1.0.23 | Version = release number. |
+
 ## v1.0.22
 | File | Version | Notes |
 |---|---|---|

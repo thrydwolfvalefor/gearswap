@@ -2,7 +2,7 @@ include('organizer-lib')
 
 --[[
 ============================================================
-SHADOWHAMMER_THF GearSwap file v1.07
+SHADOWHAMMER_THF GearSwap file v1.08
 v1.00 First THF file, built from Shadowhammer_WAR.lua v1.06 (same layout and
       commands: gs c TP / DT / charm / doom / unlock). Sets from a scan of
       Shadowhammer's THF gear (findAll, 2026-11-23). Added for THF:
@@ -77,6 +77,16 @@ v1.07 Skulker's Vest +2 (//find 2026-12-14; the Vest +1 is gone): WSD+8%,
         * Unchanged: TP / idle / DT keep Pill. Vest +4 (TA+7, Acc+70);
           Evisceration and Exenterator keep Mummu Jacket +2 (crit rate+9,
           Mummu set bonus).
+v1.08 Relic augments from the new //find gear log (findAll v2.1.0,
+      2026-12-14): the Plunderer's pieces carry job ability augments.
+        * Feint: Plun. Culottes +1 (Enhances "Feint" effect) -- AutoAttack
+          uses Feint every fight.
+        * Steal: + Plun. Bonnet +1 (Enhances "Aura Steal" effect).
+        * Perfect Dodge: Plun. Armlets +2 (Enhances "Perfect Dodge" effect).
+        * Assassin's Charge: Plun. Poulaines +1 (Enhances "Assassin's Charge").
+        * Checked: all 58 items the sets use are in inventory / wardrobes;
+          both Toutatis's Capes' augments match Cape_WS / the TP cape found
+          at load.
 
 ============================================================
 
@@ -114,7 +124,7 @@ hands="Leyline Gloves",        -- MAB+15 Fast Cast+5
 
 legs="Pill. Culottes +4",      -- TA+5 crit dmg+5 STR+39 Acc+64 Atk+35
 legs="Mummu Kecks +2",         -- crit rate+7 DT-5
-legs="Plun. Culottes +1",      -- Enmity+7
+legs="Plun. Culottes +1",      -- Enmity+7, Enhances "Feint" effect (v1.08)
 legs="Ta'lab Trousers",        -- TA+3
 
 feet="Pill. Poulaines +4",     -- Steal+15 Flee movement speed+18% Acc+62
@@ -234,7 +244,7 @@ function get_sets()
 
     -- Job Ability Sets
     sets.JA = {}
-    sets.JA.Steal        = {feet="Pill. Poulaines +4"}
+    sets.JA.Steal        = {head="Plun. Bonnet +1", feet="Pill. Poulaines +4"}   -- v1.08: Bonnet = Enhances "Aura Steal"
     sets.JA.Flee         = {feet="Pill. Poulaines +4"}
     sets.JA.Hide         = {body="Pill. Vest +4"}
     sets.JA.Mug          = {head="Plun. Bonnet +1"}
@@ -242,6 +252,10 @@ function get_sets()
     sets.JA.Conspirator  = {body="Skulker's Vest +2"}
     sets.JA.Accomplice   = {head="Skulker's Bonnet +2"}
     sets.JA.Collaborator = {head="Skulker's Bonnet +2"}
+    -- v1.08: Plunderer's relic augments (//find gear log)
+    sets.JA.Feint                 = {legs="Plun. Culottes +1"}    -- Enhances "Feint" effect
+    sets.JA['Perfect Dodge']      = {hands="Plun. Armlets +2"}    -- Enhances "Perfect Dodge" effect
+    sets.JA["Assassin's Charge"]  = {feet="Plun. Poulaines +1"}   -- Enhances "Assassin's Charge" effect
     sets.Enmity = {
         head="Plun. Bonnet +1",
         body="Plunderer's Vest +1",
