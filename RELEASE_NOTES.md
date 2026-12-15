@@ -18,6 +18,14 @@ Each job file keeps its own version history in its header block.
 
 ---
 
+## v1.0.22
+| File | Version | Notes |
+|---|---|---|
+| data/Mythrandiir_DRG.lua | v1.00 | New: Myth's DRG file, same commands as his SAM file (gs c TP / DT / charm / doom / unlock / weapon / th). Full Vishap +3/+4 TP set, Impulse Drive / Stardiver WS sets, Jump / Spirit Link / Ancient Circle / Call Wyvern sets, upgrade roadmap in the header. |
+| gearswap.lua | 1.0.22 | Version = release number. |
+
+Other job files unchanged (Mythrandiir_SAM v1.09, Shadowhammer_WAR v1.09, Shadowhammer_THF v1.07).
+
 ## v1.0.21
 | File | Version | Notes |
 |---|---|---|
