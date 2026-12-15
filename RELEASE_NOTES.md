@@ -18,6 +18,12 @@ Each job file keeps its own version history in its header block.
 
 ---
 
+## v1.0.24
+| File | Version | Notes |
+|---|---|---|
+| data/Shadowhammer_THF.lua | v1.09 | Skulk. Armlets +2 ("Sneak Attack"+28, DT-10%): Sneak Attack WS hands (was the +1), and Idle / DT / TP Defense hands. TP Normal / Acc, Rudra's Storm and Trick Attack keep Pill. Armlets +4. |
+| gearswap.lua | 1.0.24 | Version = release number. |
+
 ## v1.0.23
 | File | Version | Notes |
 |---|---|---|

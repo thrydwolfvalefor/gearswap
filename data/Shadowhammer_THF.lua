@@ -2,7 +2,7 @@ include('organizer-lib')
 
 --[[
 ============================================================
-SHADOWHAMMER_THF GearSwap file v1.08
+SHADOWHAMMER_THF GearSwap file v1.09
 v1.00 First THF file, built from Shadowhammer_WAR.lua v1.06 (same layout and
       commands: gs c TP / DT / charm / doom / unlock). Sets from a scan of
       Shadowhammer's THF gear (findAll, 2026-11-23). Added for THF:
@@ -87,6 +87,13 @@ v1.08 Relic augments from the new //find gear log (findAll v2.1.0,
         * Checked: all 58 items the sets use are in inventory / wardrobes;
           both Toutatis's Capes' augments match Cape_WS / the TP cape found
           at load.
+v1.09 Skulk. Armlets +2 (2026-12-15): DEX+48, Acc+52 Atk+62, "Sneak Attack"
+      +28, Damage taken-10%, Haste+5%.
+        * Sneak Attack up at a WS -> Armlets +2 (was the +1, SA+25).
+        * Idle, DT and TP Defense hands -> Armlets +2 for its DT-10%
+          (DT set now ~45% with Defending / Murky / Alabaster / Collar / Kecks).
+        * Unchanged: TP Normal / Acc and Rudra's Storm keep Pill. Armlets +4
+          (Dual Wield+5, Acc+58, crit dmg+4); Trick Attack keeps it too.
 
 ============================================================
 
@@ -107,7 +114,8 @@ head="Pill. Bonnet +4",        -- WSD+9 crit dmg+5 Acc+63 Haste+8
 head="Skulker's Bonnet +2",    -- TA+5 Acc/Atk+51 Accomplice/Collaborator+18 Haste+8 (v1.05)
 head="Skulker's Bonnet +1",    -- TA+4 Accomplice/Collaborator+15%
 body="Skulker's Vest +2",      -- WSD+8% Acc/Atk+54 STR+35 DEX+46 Dagger skill+33, Augments Conspirator (v1.07)
-hands="Skulk. Armlets +1",     -- "Sneak Attack"+25 Acc+22 Atk+25 DEX+40 (iLvl 119)
+hands="Skulk. Armlets +2",     -- "Sneak Attack"+28 Acc+52 Atk+62 DEX+48 DT-10% (v1.09)
+hands="Skulk. Armlets +1",     -- "Sneak Attack"+25 (replaced by +2 in v1.09)
 legs="Skulk. Culottes +1",     -- "Despoil"+9 crit rate+5 (iLvl 119)
 head="Mummu Bonnet +2",        -- crit rate+5 DEX+39
 head="Plun. Bonnet +1",        -- Mug+3 Enmity+5
@@ -230,7 +238,7 @@ function get_sets()
         ammo="Aurgelmir Orb",
         head="Pill. Bonnet +4",
         body="Pill. Vest +4",
-        hands="Pill. Armlets +4",
+        hands="Skulk. Armlets +2",    -- DT-10% (v1.09)
         legs="Mummu Kecks +2",
         feet="Pill. Poulaines +4",
         neck="Elite Royal Collar",
@@ -266,7 +274,7 @@ function get_sets()
 
     -- Worn on the WS when the buff is up (overlays the WS set)
     sets.Buff = {}
-    sets.Buff['Sneak Attack'] = {hands="Skulk. Armlets +1"}  -- "Sneak Attack"+25 (v1.04)
+    sets.Buff['Sneak Attack'] = {hands="Skulk. Armlets +2"}  -- "Sneak Attack"+28 (v1.09; was the +1)
     sets.Buff['Trick Attack'] = {hands="Pill. Armlets +4"}   -- "Trick Attack"+20 (wins when both are up)
 
     -- Treasure Hunter (gs c th): laid over the engaged set while on
@@ -301,7 +309,7 @@ function get_sets()
         ammo="Aurgelmir Orb",
         head="Pill. Bonnet +4",
         body="Pill. Vest +4",
-        hands="Pill. Armlets +4",
+        hands="Skulk. Armlets +2",    -- DT-10% (v1.09)
         legs="Mummu Kecks +2",        -- DT-5
         feet="Pill. Poulaines +4",
         neck="Elite Royal Collar",    -- DT-5
@@ -342,7 +350,7 @@ function get_sets()
         ammo="Aurgelmir Orb",
         head="Pill. Bonnet +4",
         body="Pill. Vest +4",
-        hands="Pill. Armlets +4",
+        hands="Skulk. Armlets +2",    -- DT-10% (v1.09)
         legs="Mummu Kecks +2",
         feet="Plun. Poulaines +1",
         neck="Asn. Gorget +2",
