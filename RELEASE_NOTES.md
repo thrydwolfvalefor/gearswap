@@ -18,6 +18,15 @@ Each job file keeps its own version history in its header block.
 
 ---
 
+## v1.0.25
+| File | Version | Notes |
+|---|---|---|
+| data/Shadowhammer_THF.lua | v1.10 | Fickblix's Ring ("Double Attack"+10, Subtle Blow+10) right ring in TP Normal and the physical WS sets (Evisceration / default, Rudra's Storm, Shark Bite, Savage Blade, Exenterator); was Moonbeam. |
+| data/Shadowhammer_WAR.lua | v1.10 | Fickblix's Ring right ring in TP.Normal and WS default / Upheaval / Fell Cleave / Steel Cyclone / Ukko's Fury / King's Justice; was Moonbeam. Full Break, TP.Defense / Acc unchanged. |
+| data/Mythrandiir_SAM.lua | v1.10 | Fickblix's Ring right ring in TP Normal (was the second Chirich Ring +1); Danzo Sune-Ate (Movement speed +12%) Idle feet. |
+| data/Mythrandiir_DRG.lua | v1.01 | Fickblix's Ring right ring in TP Normal (was the second Chirich Ring +1). |
+| gearswap.lua | 1.0.25 | Version = release number. |
+
 ## v1.0.24
 | File | Version | Notes |
 |---|---|---|

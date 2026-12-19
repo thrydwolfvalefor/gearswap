@@ -2,7 +2,7 @@ include('organizer-lib')
 
 --[[
 ============================================================
-MYTHRANDIIR_DRG GearSwap file v1.00
+MYTHRANDIIR_DRG GearSwap file v1.01
 v1.00 First DRG file for Mythrandiir, built on Mythrandiir_SAM.lua v1.09 (same
       commands: gs c TP / DT / charm / doom / unlock / weapon / th). Sets from
       Myth's findAll export (GearSwap/data/export_findall/Mythrandiir.lua,
@@ -20,6 +20,9 @@ v1.00 First DRG file for Mythrandiir, built on Mythrandiir_SAM.lua v1.09 (same
       Call Wyvern: Wyvern HP / level gear (Vishap Brais +3, Updraft Mantle,
       Pel. Earring +1). Reive Mark at a WS -> Ygnas's Resolve +1.
       No DRG cape (Brigantia's Mantle) or DT armor owned yet: DT set is DT-15.
+v1.01 Fickblix's Ring (2026-12-19): "Double Attack"+10, Subtle Blow+10 (its
+      Pet: Acc / Damage+10% lines help the wyvern). TP Normal right ring, was
+      the second Chirich Ring +1. Danzo Sune-Ate is SAM/NIN only -- not for DRG.
 
 ============================================================
 
@@ -194,7 +197,7 @@ function get_sets()
         left_ear="Steelflash Earring", -- STP+1 Acc+8
         right_ear="Pel. Earring +1",   -- PDL+8% Wyvern Lv+1
         left_ring="Chirich Ring +1",   -- STP+6 Acc+10
-        right_ring="Chirich Ring +1",  -- STP+6 Acc+10
+        right_ring="Fickblix's Ring", -- DA+10 Subtle Blow+10 (v1.01; was Chirich Ring +1)
         back="Updraft Mantle",         -- Acc/Atk+20
     }
     sets.TP.Defense = set_combine(sets.TP.Normal, {

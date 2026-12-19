@@ -2,7 +2,7 @@ include('organizer-lib')
 
 --[[
 ============================================================
-SHADOWHAMMER_THF GearSwap file v1.09
+SHADOWHAMMER_THF GearSwap file v1.10
 v1.00 First THF file, built from Shadowhammer_WAR.lua v1.06 (same layout and
       commands: gs c TP / DT / charm / doom / unlock). Sets from a scan of
       Shadowhammer's THF gear (findAll, 2026-11-23). Added for THF:
@@ -94,6 +94,12 @@ v1.09 Skulk. Armlets +2 (2026-12-15): DEX+48, Acc+52 Atk+62, "Sneak Attack"
           (DT set now ~45% with Defending / Murky / Alabaster / Collar / Kecks).
         * Unchanged: TP Normal / Acc and Rudra's Storm keep Pill. Armlets +4
           (Dual Wield+5, Acc+58, crit dmg+4); Trick Attack keeps it too.
+v1.10 Fickblix's Ring (2026-12-19): "Double Attack"+10, Subtle Blow+10 (its
+      Acc / Magic Acc / Damage lines are pet only). Right ring, was Moonbeam
+      (Acc/Atk+5, STP+3, DT-4): TP Normal, default WS / Evisceration,
+      Rudra's Storm (so Shark Bite and Savage Blade), Exenterator.
+      Kept Moonbeam / Chirich in TP Defense and Acc; Aeolian Edge (magical,
+      no Double Attack) keeps Moonbeam.
 
 ============================================================
 
@@ -343,7 +349,7 @@ function get_sets()
         left_ear="Cessance Earring",
         right_ear="Brutal Earring",
         left_ring="Chirich Ring +1",
-        right_ring="Moonbeam Ring",
+        right_ring="Fickblix's Ring", -- DA+10 Subtle Blow+10 (v1.10; was Moonbeam Ring)
         back=Cape_TP,
     }
     sets.TP.Defense = {
@@ -391,7 +397,7 @@ function get_sets()
         left_ear="Odr Earring",
         right_ear="Moonshade Earring",
         left_ring="Karieyh Ring +1",
-        right_ring="Moonbeam Ring",
+        right_ring="Fickblix's Ring", -- DA+10 Subtle Blow+10 (v1.10; was Moonbeam Ring)
         back=Cape_WS,
     }
 
@@ -409,7 +415,7 @@ function get_sets()
         left_ear="Odr Earring",
         right_ear="Moonshade Earring",
         left_ring="Karieyh Ring +1",   -- WSD+4
-        right_ring="Moonbeam Ring",
+        right_ring="Fickblix's Ring", -- DA+10 Subtle Blow+10 (v1.10; was Moonbeam Ring)
         back=Cape_WS,                 -- WS cape (v1.05); was Alabaster Mantle WSD+11
     }
 
@@ -432,7 +438,7 @@ function get_sets()
         left_ear="Odr Earring",
         right_ear="Moonshade Earring",
         left_ring="Karieyh Ring +1",
-        right_ring="Moonbeam Ring",
+        right_ring="Fickblix's Ring", -- DA+10 Subtle Blow+10 (v1.10; was Moonbeam Ring)
         back=Cape_TP,
     }
 

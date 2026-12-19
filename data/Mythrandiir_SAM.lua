@@ -2,7 +2,7 @@ include('organizer-lib')
 
 --[[
 ============================================================
-MYTHRANDIIR_SAM GearSwap file v1.09
+MYTHRANDIIR_SAM GearSwap file v1.10
 v1.00 First SAM file for Mythrandiir, built on the same layout as
       Shadowhammer_THF.lua v1.00 (same commands: gs c TP / DT / charm /
       doom / unlock / weapon / th). Sets from a scan of Mythrandiir's
@@ -113,6 +113,12 @@ v1.09 New gear: Kasuga Earring +1 (right ear only; STP+8, Skillchain Bonus+6, au
           (Flame Pearl out). Rana: left ear Ethereal (TP only changes Rana's accuracy).
         - DT and Idle: back = TP cape (PDT-10). DT set is now DT-47 + PDT-10.
         - No longer used: Flame Pearl.
+v1.10 Fickblix's Ring and Danzo Sune-Ate (2026-12-19).
+        * Fickblix's Ring ("Double Attack"+10, Subtle Blow+10; pet lines don't
+          count): TP Normal right ring, was the second Chirich Ring +1.
+          WS sets keep Karieyh +1 / Ifrit Ring (STR+8).
+        * Danzo Sune-Ate (Movement speed +12%, SAM/NIN): Idle feet, was Wakido
+          Sune. +4, so Myth walks faster between fights.
 
 ============================================================
 
@@ -219,7 +225,7 @@ function get_sets()
         body="Kasuga Domaru +2",       -- DT-13
         hands="Wakido Kote +4",
         legs="Kasuga Haidate +2",      -- DT-10
-        feet="Wakido Sune. +4",
+        feet="Danzo Sune-Ate", -- Movement speed +12% (v1.10; was Wakido Sune. +4)
         neck="Elite Royal Collar",     -- DT-5
         waist="Ioskeha Belt",
         left_ear="Infused Earring",    -- Regen+1
@@ -300,7 +306,7 @@ function get_sets()
         left_ear="Steelflash Earring", -- STP+1 Acc+8
         right_ear=Kasuga_Ear,          -- STP+8 Acc+11
         left_ring="Chirich Ring +1",   -- STP+6 Acc+10
-        right_ring="Chirich Ring +1",  -- STP+6 Acc+10
+        right_ring="Fickblix's Ring", -- DA+10 Subtle Blow+10 (v1.10; was Chirich Ring +1)
         back=Capes.TP,                 -- STP+10 DEX+20 Acc/Atk+20 PDT-10
     }
     sets.TP.Defense = set_combine(sets.TP.Normal, {

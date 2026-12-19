@@ -2,7 +2,7 @@ include('organizer-lib')
 
 --[[
 ============================================================
-SHADOWHAMMER_WAR GearSwap file v1.09
+SHADOWHAMMER_WAR GearSwap file v1.10
 v1.01 Reorganized the created Version section and ALL GEAR section to the top.
 v1.02 Added 3 pieces of Revelation gear (head, body, hands)
 v1.03 Added the rest of DOOM set, and DOOM status lockouts
@@ -24,6 +24,11 @@ v1.08 Got Boii Mufflers +2, Cuisses +2, Calligae +1 (replace the +1 Mufflers/Cui
 v1.09 Got Boii Calligae +2 (last Empyrean +2 piece; replaces Calligae +1). Calligae +2 ->
       JA.Retaliation (Retaliation+28), DT and TP.Defense feet (DT-9% vs Revelation Sab. -5%).
       TP.Normal feet stay Flam. Gambieras +2 (DA+6/STP+6, Haste cap); Idle keeps Hermes' Sandals.
+v1.10 Fickblix's Ring (2026-12-19): "Double Attack"+10, Subtle Blow+10 (pet
+      lines don't count). Right ring, was Moonbeam: TP.Normal and the WS sets
+      default, Upheaval, Fell Cleave, Steel Cyclone, Ukko's Fury, King's
+      Justice. Kept: TP.Defense / TP.Acc (Moonbeam DT-4), Full Break (landing
+      the effect needs accuracy).
 
 ============================================================
 
@@ -229,7 +234,7 @@ function get_sets()
         left_ear="Cessance Earring",
 		right_ear={ name="Boii Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+11','Mag. Acc.+11','Crit.hit rate+3',}},
         left_ring="Chirich Ring +1",
-        right_ring="Moonbeam Ring",
+        right_ring="Fickblix's Ring", -- DA+10 Subtle Blow+10 (v1.10; was Moonbeam Ring)
         back={ name="Cichol's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','Accuracy+10','"Dbl.Atk."+10','Damage taken-5%',}},
     }
 	sets.TP.Defense = {
@@ -274,7 +279,7 @@ function get_sets()
         left_ear="Thrud Earring",
         right_ear="Moonshade Earring",
         left_ring="Karieyh Ring +1",
-        right_ring="Moonbeam Ring",
+        right_ring="Fickblix's Ring", -- DA+10 Subtle Blow+10 (v1.10; was Moonbeam Ring)
         back={ name="Cichol's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%','Damage taken-5%',}},
     }
 	
@@ -304,7 +309,7 @@ function get_sets()
         left_ear="Thrud Earring",
         right_ear="Moonshade Earring",
         left_ring="Karieyh Ring +1",
-        right_ring="Moonbeam Ring",
+        right_ring="Fickblix's Ring", -- DA+10 Subtle Blow+10 (v1.10; was Moonbeam Ring)
         back={ name="Cichol's Mantle", augments={'VIT+20','Accuracy+20 Attack+20','VIT+10','Weapon skill damage +10%','Damage taken-5%',}},
     }
 
@@ -320,7 +325,7 @@ function get_sets()
         left_ear="Thrud Earring",
         right_ear="Moonshade Earring",
         left_ring="Karieyh Ring +1",
-        right_ring="Moonbeam Ring",
+        right_ring="Fickblix's Ring", -- DA+10 Subtle Blow+10 (v1.10; was Moonbeam Ring)
         back={ name="Cichol's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%','Damage taken-5%',}},
     }
     sets.WS["Steel Cyclone"] = {
@@ -334,7 +339,7 @@ function get_sets()
         left_ear="Thrud Earring",
         right_ear="Moonshade Earring",
         left_ring="Karieyh Ring +1",
-        right_ring="Moonbeam Ring",
+        right_ring="Fickblix's Ring", -- DA+10 Subtle Blow+10 (v1.10; was Moonbeam Ring)
         back={ name="Cichol's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%','Damage taken-5%',}},
     }
 	
@@ -350,7 +355,7 @@ function get_sets()
         left_ear="Thrud Earring",
         right_ear={ name="Boii Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+11','Mag. Acc.+11','Crit.hit rate+3',}},
         left_ring="Karieyh Ring +1",
-        right_ring="Moonbeam Ring",
+        right_ring="Fickblix's Ring", -- DA+10 Subtle Blow+10 (v1.10; was Moonbeam Ring)
         back={ name="Cichol's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%','Damage taken-5%',}},
     }
 	sets.WS["King's Justice"] = {
@@ -364,7 +369,7 @@ function get_sets()
         left_ear="Thrud Earring",
         right_ear={ name="Boii Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+11','Mag. Acc.+11','Crit.hit rate+3',}},
         left_ring="Chirich Ring +1",
-        right_ring="Moonbeam Ring",
+        right_ring="Fickblix's Ring", -- DA+10 Subtle Blow+10 (v1.10; was Moonbeam Ring)
         back={ name="Cichol's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%','Damage taken-5%',}},
 	}
     
