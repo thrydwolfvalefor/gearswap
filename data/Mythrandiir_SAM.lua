@@ -2,7 +2,7 @@ include('organizer-lib')
 
 --[[
 ============================================================
-MYTHRANDIIR_SAM GearSwap file v1.10
+MYTHRANDIIR_SAM GearSwap file v1.11
 v1.00 First SAM file for Mythrandiir, built on the same layout as
       Shadowhammer_THF.lua v1.00 (same commands: gs c TP / DT / charm /
       doom / unlock / weapon / th). Sets from a scan of Mythrandiir's
@@ -119,6 +119,14 @@ v1.10 Fickblix's Ring and Danzo Sune-Ate (2026-12-19).
           WS sets keep Karieyh +1 / Ifrit Ring (STR+8).
         * Danzo Sune-Ate (Movement speed +12%, SAM/NIN): Idle feet, was Wakido
           Sune. +4, so Myth walks faster between fights.
+v1.11 Ephramad's Ring chosen instead of Fickblix's Ring (VR 11-2 pick:
+      STR/DEX/AGI+10, Acc/Atk+20, Physical damage limit+10%) and Plat. Mog.
+      Belt (VR 11-1: HP+10%, Magic Evasion+15, DT-3%).
+        * Ephramad's Ring: WS right ring (was Ifrit Ring, STR+8) -- every WS
+          set built on sets.WS gets it (Rana / Stardiver keep Ifrit on the left).
+        * TP Normal right ring back to Chirich Ring +1 (STP+6, the SAM TP set's
+          focus); Fickblix's Ring gone.
+        * Plat. Mog. Belt: Idle, DT and TP Defense waist (was Ioskeha Belt).
 
 ============================================================
 
@@ -227,7 +235,7 @@ function get_sets()
         legs="Kasuga Haidate +2",      -- DT-10
         feet="Danzo Sune-Ate", -- Movement speed +12% (v1.10; was Wakido Sune. +4)
         neck="Elite Royal Collar",     -- DT-5
-        waist="Ioskeha Belt",
+        waist="Plat. Mog. Belt", -- DT-3% HP+10% MEva+15 (v1.11)
         left_ear="Infused Earring",    -- Regen+1
         right_ear="Steelflash Earring",
         left_ring="Murky Ring",        -- DT-10
@@ -277,7 +285,7 @@ function get_sets()
         legs="Kasuga Haidate +2",      -- DT-10
         feet="Wakido Sune. +4",
         neck="Elite Royal Collar",     -- DT-5
-        waist="Ioskeha Belt",
+        waist="Plat. Mog. Belt", -- DT-3% HP+10% MEva+15 (v1.11)
         left_ear="Steelflash Earring",
         right_ear="Ethereal Earring",
         left_ring="Murky Ring",        -- DT-10 (set total DT-47, plus PDT-10 from the cape)
@@ -306,11 +314,12 @@ function get_sets()
         left_ear="Steelflash Earring", -- STP+1 Acc+8
         right_ear=Kasuga_Ear,          -- STP+8 Acc+11
         left_ring="Chirich Ring +1",   -- STP+6 Acc+10
-        right_ring="Fickblix's Ring", -- DA+10 Subtle Blow+10 (v1.10; was Chirich Ring +1)
+        right_ring="Chirich Ring +1", -- STP+6 Acc+10 (v1.11; Fickblix's Ring not taken)
         back=Capes.TP,                 -- STP+10 DEX+20 Acc/Atk+20 PDT-10
     }
     sets.TP.Defense = set_combine(sets.TP.Normal, {
         neck="Elite Royal Collar",     -- DT-5 (total DT-47)
+        waist="Plat. Mog. Belt",       -- DT-3% HP+10% (v1.11)
         right_ring="Murky Ring",       -- DT-10
     })
     -- Acc: full Wakido +4 (5-piece accuracy set bonus)
@@ -336,7 +345,7 @@ function get_sets()
         left_ear="Moonshade Earring",  -- TP Bonus +250
         right_ear=Kasuga_Ear,          -- WSD+2% Skillchain Bonus+6
         left_ring="Karieyh Ring +1",   -- WSD+4 WS Acc+10
-        right_ring="Ifrit Ring",       -- STR+8
+        right_ring="Ephramad's Ring", -- STR/DEX/AGI+10 Acc/Atk+20 PDL+10% (v1.11)
         back=Capes.WS,                 -- STR+29 WSD+10%
     }
 

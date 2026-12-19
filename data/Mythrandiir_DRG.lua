@@ -2,7 +2,7 @@ include('organizer-lib')
 
 --[[
 ============================================================
-MYTHRANDIIR_DRG GearSwap file v1.01
+MYTHRANDIIR_DRG GearSwap file v1.02
 v1.00 First DRG file for Mythrandiir, built on Mythrandiir_SAM.lua v1.09 (same
       commands: gs c TP / DT / charm / doom / unlock / weapon / th). Sets from
       Myth's findAll export (GearSwap/data/export_findall/Mythrandiir.lua,
@@ -23,6 +23,13 @@ v1.00 First DRG file for Mythrandiir, built on Mythrandiir_SAM.lua v1.09 (same
 v1.01 Fickblix's Ring (2026-12-19): "Double Attack"+10, Subtle Blow+10 (its
       Pet: Acc / Damage+10% lines help the wyvern). TP Normal right ring, was
       the second Chirich Ring +1. Danzo Sune-Ate is SAM/NIN only -- not for DRG.
+v1.02 Ephramad's Ring chosen instead of Fickblix's Ring (VR 11-2 pick:
+      STR/DEX/AGI+10, Acc/Atk+20, Physical damage limit+10%) and Plat. Mog.
+      Belt (VR 11-1: HP+10%, Magic Evasion+15, DT-3%).
+        * Ephramad's Ring: WS right ring (was Ifrit Ring) for every WS built on
+          sets.WS; Stardiver keeps Ifrit on the left.
+        * TP Normal right ring back to Chirich Ring +1; Fickblix's Ring gone.
+        * Plat. Mog. Belt: Idle, DT and TP Defense waist (was Ioskeha Belt).
 
 ============================================================
 
@@ -106,7 +113,7 @@ function get_sets()
         legs="Vishap Brais +3",
         feet="Vishap Greaves +4",
         neck="Elite Royal Collar",     -- DT-5
-        waist="Ioskeha Belt",
+        waist="Plat. Mog. Belt", -- DT-3% HP+10% MEva+15 (v1.02)
         left_ear="Infused Earring",    -- Regen+1
         right_ear="Anastasi Earring",  -- PDT-3 Regen+2
         left_ring="Murky Ring",        -- DT-10
@@ -168,7 +175,7 @@ function get_sets()
         legs="Vishap Brais +3",
         feet="Vishap Greaves +4",
         neck="Elite Royal Collar",     -- DT-5
-        waist="Ioskeha Belt",
+        waist="Plat. Mog. Belt", -- DT-3% HP+10% MEva+15 (v1.02)
         left_ear="Infused Earring",
         right_ear="Anastasi Earring",  -- PDT-3
         left_ring="Murky Ring",        -- DT-10
@@ -197,13 +204,14 @@ function get_sets()
         left_ear="Steelflash Earring", -- STP+1 Acc+8
         right_ear="Pel. Earring +1",   -- PDL+8% Wyvern Lv+1
         left_ring="Chirich Ring +1",   -- STP+6 Acc+10
-        right_ring="Fickblix's Ring", -- DA+10 Subtle Blow+10 (v1.01; was Chirich Ring +1)
+        right_ring="Chirich Ring +1", -- STP+6 Acc+10 (v1.02; Fickblix's Ring not taken)
         back="Updraft Mantle",         -- Acc/Atk+20
     }
     sets.TP.Defense = set_combine(sets.TP.Normal, {
         neck="Elite Royal Collar",     -- DT-5
         left_ear="Anastasi Earring",   -- PDT-3
-        right_ring="Murky Ring",       -- DT-10 (total DT-15 PDT-3)
+        waist="Plat. Mog. Belt",       -- DT-3% HP+10% (v1.02)
+        right_ring="Murky Ring",       -- DT-10 (total DT-18 PDT-3)
     })
     sets.TP.Acc = set_combine(sets.TP.Normal, {
         neck="Portus Collar",          -- Acc+3 DA+3
@@ -224,7 +232,7 @@ function get_sets()
         left_ear="Moonshade Earring",  -- TP Bonus +250
         right_ear="Pel. Earring +1",   -- PDL+8%
         left_ring="Karieyh Ring +1",   -- WSD+4 WS Acc+10
-        right_ring="Ifrit Ring",       -- STR+8
+        right_ring="Ephramad's Ring", -- STR/DEX/AGI+10 Acc/Atk+20 PDL+10% (v1.02)
         back="Updraft Mantle",         -- Acc/Atk+20
     }
 

@@ -18,6 +18,16 @@ Each job file keeps its own version history in its header block.
 
 ---
 
+## v1.0.26
+Ephramad's Ring chosen instead of Fickblix's Ring (Voracious Resurgence 11-2 pick), plus Plat. Mog. Belt (11-1).
+| File | Version | Notes |
+|---|---|---|
+| data/Shadowhammer_THF.lua | v1.11 | Ephramad's Ring right ring in TP Normal / Acc and every WS set (Evisceration, Rudra's Storm, Shark Bite, Savage Blade, Exenterator, Aeolian Edge). Plat. Mog. Belt in Idle / DT / TP Defense. |
+| data/Shadowhammer_WAR.lua | v1.11 | Ephramad's Ring right ring in TP.Normal / Acc and every WS set incl. Full Break. Plat. Mog. Belt in Idle / DT (was Audumbla Sash) and TP.Defense. |
+| data/Mythrandiir_SAM.lua | v1.11 | Ephramad's Ring WS right ring (was Ifrit Ring); TP Normal back to two Chirich Ring +1. Plat. Mog. Belt in Idle / DT / TP Defense. |
+| data/Mythrandiir_DRG.lua | v1.02 | Ephramad's Ring WS right ring (was Ifrit Ring); TP Normal back to two Chirich Ring +1. Plat. Mog. Belt in Idle / DT / TP Defense. |
+| gearswap.lua | 1.0.26 | Version = release number. |
+
 ## v1.0.25
 | File | Version | Notes |
 |---|---|---|

@@ -2,7 +2,7 @@ include('organizer-lib')
 
 --[[
 ============================================================
-SHADOWHAMMER_THF GearSwap file v1.10
+SHADOWHAMMER_THF GearSwap file v1.11
 v1.00 First THF file, built from Shadowhammer_WAR.lua v1.06 (same layout and
       commands: gs c TP / DT / charm / doom / unlock). Sets from a scan of
       Shadowhammer's THF gear (findAll, 2026-11-23). Added for THF:
@@ -100,6 +100,16 @@ v1.10 Fickblix's Ring (2026-12-19): "Double Attack"+10, Subtle Blow+10 (its
       Rudra's Storm (so Shark Bite and Savage Blade), Exenterator.
       Kept Moonbeam / Chirich in TP Defense and Acc; Aeolian Edge (magical,
       no Double Attack) keeps Moonbeam.
+v1.11 Ephramad's Ring chosen instead of Fickblix's Ring (Mark, 2026-12-19:
+      VR 11-2 pick; STR/DEX/AGI+10, Acc/Atk+20, Physical damage limit+10%),
+      and Plat. Mog. Belt (VR 11-1: HP+10%, Magic Evasion+15, DT-3%).
+        * Ephramad's Ring (right ring) wherever v1.10 had Fickblix's: TP
+          Normal, default WS / Evisceration, Rudra's Storm (so Shark Bite,
+          Savage Blade), Exenterator. Also TP Acc (was Chirich Ring, Acc+7)
+          and Aeolian Edge (was Moonbeam; DEX+10).
+        * Plat. Mog. Belt: Idle, DT and TP Defense waist (was Sailfi Belt +1).
+          Cornelia's Belt (STR+10, Haste+10%, Counter+5) not used: gear Haste
+          is already over the 25% cap, Sailfi / Kentarch / Fotia stay.
 
 ============================================================
 
@@ -248,7 +258,7 @@ function get_sets()
         legs="Mummu Kecks +2",
         feet="Pill. Poulaines +4",
         neck="Elite Royal Collar",
-        waist="Sailfi Belt +1",
+        waist="Plat. Mog. Belt", -- DT-3% HP+10% MEva+15 (v1.11)
         left_ear="Alabaster Earring",
         right_ear="Eabani Earring",
         left_ring="Defending Ring",
@@ -319,7 +329,7 @@ function get_sets()
         legs="Mummu Kecks +2",        -- DT-5
         feet="Pill. Poulaines +4",
         neck="Elite Royal Collar",    -- DT-5
-        waist="Sailfi Belt +1",
+        waist="Plat. Mog. Belt", -- DT-3% HP+10% MEva+15 (v1.11)
         left_ear="Alabaster Earring", -- DT-5
         right_ear="Eabani Earring",
         left_ring="Defending Ring",   -- DT-10
@@ -349,7 +359,7 @@ function get_sets()
         left_ear="Cessance Earring",
         right_ear="Brutal Earring",
         left_ring="Chirich Ring +1",
-        right_ring="Fickblix's Ring", -- DA+10 Subtle Blow+10 (v1.10; was Moonbeam Ring)
+        right_ring="Ephramad's Ring", -- STR/DEX/AGI+10 Acc/Atk+20 PDL+10% (v1.11)
         back=Cape_TP,
     }
     sets.TP.Defense = {
@@ -360,7 +370,7 @@ function get_sets()
         legs="Mummu Kecks +2",
         feet="Plun. Poulaines +1",
         neck="Asn. Gorget +2",
-        waist="Sailfi Belt +1",
+        waist="Plat. Mog. Belt", -- DT-3% HP+10% MEva+15 (v1.11)
         left_ear="Alabaster Earring",
         right_ear="Cessance Earring",
         left_ring="Defending Ring",
@@ -379,7 +389,7 @@ function get_sets()
         left_ear="Odr Earring",
         right_ear="Cessance Earring",
         left_ring="Chirich Ring +1",
-        right_ring="Chirich Ring",
+        right_ring="Ephramad's Ring", -- STR/DEX/AGI+10 Acc/Atk+20 PDL+10% (v1.11)
         back=Cape_TP,
     }
 
@@ -397,7 +407,7 @@ function get_sets()
         left_ear="Odr Earring",
         right_ear="Moonshade Earring",
         left_ring="Karieyh Ring +1",
-        right_ring="Fickblix's Ring", -- DA+10 Subtle Blow+10 (v1.10; was Moonbeam Ring)
+        right_ring="Ephramad's Ring", -- STR/DEX/AGI+10 Acc/Atk+20 PDL+10% (v1.11)
         back=Cape_WS,
     }
 
@@ -415,7 +425,7 @@ function get_sets()
         left_ear="Odr Earring",
         right_ear="Moonshade Earring",
         left_ring="Karieyh Ring +1",   -- WSD+4
-        right_ring="Fickblix's Ring", -- DA+10 Subtle Blow+10 (v1.10; was Moonbeam Ring)
+        right_ring="Ephramad's Ring", -- STR/DEX/AGI+10 Acc/Atk+20 PDL+10% (v1.11)
         back=Cape_WS,                 -- WS cape (v1.05); was Alabaster Mantle WSD+11
     }
 
@@ -438,7 +448,7 @@ function get_sets()
         left_ear="Odr Earring",
         right_ear="Moonshade Earring",
         left_ring="Karieyh Ring +1",
-        right_ring="Fickblix's Ring", -- DA+10 Subtle Blow+10 (v1.10; was Moonbeam Ring)
+        right_ring="Ephramad's Ring", -- STR/DEX/AGI+10 Acc/Atk+20 PDL+10% (v1.11)
         back=Cape_TP,
     }
 
@@ -455,7 +465,7 @@ function get_sets()
         left_ear="Crematio Earring",   -- MAB+6
         right_ear="Moonshade Earring",
         left_ring="Karieyh Ring +1",
-        right_ring="Moonbeam Ring",
+        right_ring="Ephramad's Ring", -- STR/DEX/AGI+10 Acc/Atk+20 PDL+10% (v1.11)
         back=Cape_WS,
     }
 
