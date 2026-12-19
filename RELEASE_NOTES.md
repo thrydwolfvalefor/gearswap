@@ -18,6 +18,14 @@ Each job file keeps its own version history in its header block.
 
 ---
 
+## v1.0.27
+| File | Version | Notes |
+|---|---|---|
+| data/Scracheebrat_RDM.lua | v1.00 | New: Scrachee's RDM file, same commands as the others (gs c TP / DT / charm / doom / unlock / weapon / th). Fast Cast precast; midcast sets for Enfeebling (MND / INT), Enhancing (duration / skill / Refresh), Cure, nukes and Dark magic; Naegling / Bolelabunga + Diamond Aspis; Savage Blade and magical WS sets. Built around Medada's Ring (VR pick). Idle legs Carmine Cuisses +1 (+18% movement). |
+| gearswap.lua | 1.0.27 | Version = release number. |
+
+Other job files unchanged.
+
 ## v1.0.26
 Ephramad's Ring chosen instead of Fickblix's Ring (Voracious Resurgence 11-2 pick), plus Plat. Mog. Belt (11-1).
 | File | Version | Notes |
