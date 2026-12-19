@@ -18,6 +18,14 @@ Each job file keeps its own version history in its header block.
 
 ---
 
+## v1.0.28
+| File | Version | Notes |
+|---|---|---|
+| data/Scracheebrat_RDM.lua | v1.01 | Fix: left ear came out empty after a Cure (the Cure set moved the Lifestorm Earring to the other ear, and going back to Idle GearSwap skipped it as already worn). Every earring and ring now stays on one side in every set. Sucellos's Cape named with its augments (INT+20, M.Acc/M.Dmg+20). |
+| gearswap.lua | 1.0.28 | Version = release number. |
+
+Other job files unchanged.
+
 ## v1.0.27
 | File | Version | Notes |
 |---|---|---|

@@ -2,7 +2,7 @@ include('organizer-lib')
 
 --[[
 ============================================================
-SCRACHEEBRAT_RDM GearSwap file v1.00
+SCRACHEEBRAT_RDM GearSwap file v1.01
 v1.00 First RDM file for Scracheebrat, same layout and commands as Myth's / Shadow's
       files (gs c TP / DT / charm / doom / unlock / weapon / th). Sets from
       Scracheebrat's findAll data (2026-12-19). Every item name checked against
@@ -20,6 +20,17 @@ v1.00 First RDM file for Scracheebrat, same layout and commands as Myth's / Shad
       Idle legs: Carmine Cuisses +1 (Movement speed +18%).
       Sucellos's Cape: findAll doesn't record augments. If Scrachee has more than
       one, replace back="Sucellos's Cape" with the full line from //gs export.
+v1.01 Fix: the left ear came out empty after a Cure (seen in Scrachee's //gs export,
+      2026-12-19). The Cure set moved the Lifestorm Earring to the right ear; going
+      back to Idle (Lifestorm left, Hermetic right), GearSwap saw Lifestorm already
+      worn and skipped it, then Hermetic took the right ear -> left ear empty.
+      Every earring and ring now stays on one side in every set:
+        left ear: Lifestorm, Strophadic, Snow Pearl, Steelflash | right ear: Hermetic, Moonshade
+        left ring: Medada's, Murky, K'ayres | right ring: Sangoma, Adoulin, Beeline
+      (Enfeebling / Cure / Savage Blade / magical WS ears and the TP Defense and
+      Savage Blade rings moved sides; same gear otherwise.)
+      Sucellos's Cape named with its augments from //gs export (INT+20,
+      M.Acc / M.Dmg+20) as Capes.Sucellos.
 
 ============================================================
 
@@ -73,7 +84,7 @@ xxx_ring="Medada's Ring" (not owned yet: INT+10 M.Acc+20 MAB+10 FC+10%),
          "Murky Ring" (DT-10), "Adoulin Ring" (MAB+7 M.Acc+5 Atk+15), "Sangoma Ring"
          (M.Acc+8 MP+70), "Shiva Ring" (INT+8), "K'ayres Ring" (STP+5), "Jhakri Ring"
 
-back="Sucellos's Cape",        -- Enfeebling effect+10 Enhancing duration+20% (+ augments)
+back="Sucellos's Cape",        -- INT+20 M.Acc+20 M.Dmg+20, Enfeebling effect+10 Enhancing duration+20%
 back="Kumbira Cape",           -- M.Acc+7 Regen+1
 back="Nifty Mantle",           -- DEX+5 Atk+9
 
@@ -94,6 +105,10 @@ NEXT GEAR TO GET (easiest -> hardest)
 --]]
 
 function get_sets()
+
+    -- Sucellos's Cape with its augments (from //gs export, 2026-12-19)
+    Capes = {}
+    Capes.Sucellos = { name="Sucellos's Cape", augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20',}}
 
     -- Weapon sets. 'None' never touches main/sub (default). gs c weapon cycles them.
     Weapon_modes = {'None', 'Naegling', 'Magic'}
@@ -173,16 +188,16 @@ function get_sets()
         feet="Atro. Boots +4",         -- M.Acc+66
         neck="Weike Torque",           -- Enfeebling skill+7
         waist="Famine Sash",           -- M.Acc+4
-        left_ear="Hermetic Earring",   -- M.Acc+7
-        right_ear="Lifestorm Earring", -- MND+4
+        left_ear="Lifestorm Earring",  -- MND+4
+        right_ear="Hermetic Earring",  -- M.Acc+7
         left_ring="Medada's Ring",     -- M.Acc+20 INT+10
         right_ring="Sangoma Ring",     -- M.Acc+8
-        back="Sucellos's Cape",        -- Enfeebling effect+10
+        back=Capes.Sucellos,           -- Enfeebling effect+10 M.Acc+20 INT+20
     }
     -- MND-based (Slow, Paralyze, Silence, Addle, Distract, Frazzle, Dia) use the above.
     -- INT-based: swap the MND ear for INT.
     sets.Midcast.EnfeeblingINT = set_combine(sets.Midcast.Enfeebling, {
-        right_ear="Snow Pearl",        -- INT+3
+        left_ear="Snow Pearl",         -- INT+3
     })
 
     -- Enhancing, duration-based (Haste, Refresh, Flurry, Protect, Shell, Regen,
@@ -193,7 +208,7 @@ function get_sets()
         hands="Atro. Gloves +4",       -- Enhancing duration+20%
         legs="Atrophy Tights +3",      -- Enhancing skill+21
         feet="Atro. Boots +4",
-        back="Sucellos's Cape",        -- Enhancing duration+20%
+        back=Capes.Sucellos,           -- Enhancing duration+20%
     }
     sets.Midcast.Refresh = set_combine(sets.Midcast.EnhancingDuration, {
         body="Atrophy Tabard +3",      -- Refresh potency+2
@@ -211,7 +226,7 @@ function get_sets()
         hands="Atro. Gloves +4",       -- MND+48
         legs="Atrophy Tights +3",      -- Cure potency+12%
         feet="Atro. Boots +4",         -- MND+34
-        right_ear="Lifestorm Earring", -- MND+4
+        left_ear="Lifestorm Earring",  -- MND+4
     }
 
     -- Elemental / Divine nukes: MAB, M.Acc, INT
@@ -228,7 +243,7 @@ function get_sets()
         right_ear="Hermetic Earring",  -- MAB+3 M.Acc+7
         left_ring="Medada's Ring",     -- MAB+10 M.Acc+20 INT+10
         right_ring="Adoulin Ring",     -- MAB+7 M.Acc+5
-        back="Sucellos's Cape",
+        back=Capes.Sucellos,           -- INT+20 M.Acc+20 M.Dmg+20
     }
 
     -- Dark magic (Drain, Aspir, Bio...): magic accuracy
@@ -261,7 +276,7 @@ function get_sets()
         neck="Elite Royal Collar",     -- DT-5
         waist="Plat. Mog. Belt",       -- DT-3
         hands="Umuthi Gloves",         -- PDT-4
-        right_ring="Murky Ring",       -- DT-10
+        left_ring="Murky Ring",        -- DT-10
     })
     sets.TP.Acc = set_combine(sets.TP.Normal, {
         legs="Atrophy Tights +3",      -- 5-piece Atrophy accuracy set bonus
@@ -281,10 +296,10 @@ function get_sets()
         feet="Atro. Boots +4",         -- STR+20 MND+34
         neck="Rep. Plat. Medal",       -- STR+10 Atk+30
         waist="Cornelia's Belt",       -- STR+10
-        left_ear="Moonshade Earring",  -- TP Bonus+250
-        right_ear="Lifestorm Earring", -- MND+4
-        left_ring="Adoulin Ring",      -- Atk+15
-        right_ring="K'ayres Ring",     -- Atk+5
+        left_ear="Lifestorm Earring",  -- MND+4
+        right_ear="Moonshade Earring", -- TP Bonus+250
+        left_ring="K'ayres Ring",      -- Atk+5
+        right_ring="Adoulin Ring",     -- Atk+15
         back="Nifty Mantle",           -- Atk+9
     }
     sets.WS["Savage Blade"] = set_combine(sets.WS, {})
@@ -292,7 +307,7 @@ function get_sets()
 
     -- Magical WSs: the nuke set + Moonshade
     sets.WS.Magic = set_combine(sets.Midcast.Nuke, {
-        left_ear="Moonshade Earring",
+        right_ear="Moonshade Earring",
     })
     sets.WS["Sanguine Blade"] = sets.WS.Magic
     sets.WS["Seraph Blade"]   = sets.WS.Magic
