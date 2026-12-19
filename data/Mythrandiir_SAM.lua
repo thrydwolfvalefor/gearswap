@@ -2,7 +2,7 @@ include('organizer-lib')
 
 --[[
 ============================================================
-MYTHRANDIIR_SAM GearSwap file v1.12
+MYTHRANDIIR_SAM GearSwap file v1.13
 v1.00 First SAM file for Mythrandiir, built on the same layout as
       Shadowhammer_THF.lua v1.00 (same commands: gs c TP / DT / charm /
       doom / unlock / weapon / th). Sets from a scan of Mythrandiir's
@@ -136,6 +136,10 @@ v1.12 Earrings / rings kept on one side in every set (no item moves between slot
         * Murky is now right in Idle / DT / TP.Defense; Karieyh +1 left in Idle and WS.
       Rule (Mark, 2026-12-19): an earring / ring never moves between the left and right slot
       across sets (GearSwap can skip it as 'already worn' and leave a slot empty).
+v1.13 gs c weapon "Lance" mode: Shining One (Myth upgraded Kaja Lance into it; Kaja Lance is no
+      longer in his gear log 2026-12-19, so the old mode equipped nothing). SAM can wear Shining
+      One (WAR/PLD/SAM/DRG); Impulse Drive +40% carries over. Checked against Myth's findAll gear
+      log: Danzo Sune-Ate (Idle feet) and Ephramad's Ring (WS right ring) are in place.
 ============================================================
 
 
@@ -145,7 +149,7 @@ ALL GEAR (reference only — not equipped directly, for building
 the Sets below). Update this list as gear is upgraded/replaced.
 ============================================================
 main:       Hachimonji (GK, DMG318, STP -> multi-hit, Tachi: Kasha +25%),
-            Kaja Lance (polearm, Impulse Drive +40%),
+            Shining One (polearm, Impulse Drive +40%; upgraded from Kaja Lance),
             Torigashira (GK, Tachi: Fudo -- Magian/unlock weapon)
 sub:        Tzacab Grip (Acc/Atk+10 HP+50)
 ammo:       Oshasha's Treatise (Acc/Atk+5 WSD+3), Jukukik Feather (DEX+4 Acc+4, spare),
@@ -232,7 +236,7 @@ function get_sets()
     Weapon_mode = 'None'
     sets.Weapons = {}
     sets.Weapons.Hachimonji = {main="Hachimonji",  sub="Tzacab Grip"}
-    sets.Weapons.Lance      = {main="Kaja Lance",  sub="Tzacab Grip"}
+    sets.Weapons.Lance      = {main="Shining One", sub="Tzacab Grip"}   -- was Kaja Lance (upgraded)
     sets.Weapons.Trial      = {main="Torigashira", sub="Tzacab Grip"}
 
     sets.Idle = {

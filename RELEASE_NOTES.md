@@ -18,6 +18,14 @@ Each job file keeps its own version history in its header block.
 
 ---
 
+## v1.0.30
+| File | Version | Notes |
+|---|---|---|
+| data/Mythrandiir_SAM.lua | v1.13 | gs c weapon "Lance" mode now equips Shining One (Kaja Lance was upgraded into it, so the old mode equipped nothing). Danzo Sune-Ate (Idle feet) and Ephramad's Ring (WS) confirmed against Myth's gear log. |
+| gearswap.lua | 1.0.30 | Version = release number. |
+
+Other job files unchanged. Mythrandiir_DRG v1.03 already has Ephramad's Ring; Danzo Sune-Ate is SAM/NIN only, and Myth owns no movement-speed feet DRG can wear.
+
 ## v1.0.29
 Rule from now on: an earring or ring never moves between the left and right slot across sets. GearSwap can skip an item it sees as "already worn" in the other slot and leave a slot empty (seen on Scrachee: left ear empty after a Cure). Two copies of the same ring (Chirich +1 x2, Saida x2) are fine.
 
