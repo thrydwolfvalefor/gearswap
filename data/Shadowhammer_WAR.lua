@@ -2,7 +2,7 @@ include('organizer-lib')
 
 --[[
 ============================================================
-SHADOWHAMMER_WAR GearSwap file v1.11
+SHADOWHAMMER_WAR GearSwap file v1.12
 v1.01 Reorganized the created Version section and ALL GEAR section to the top.
 v1.02 Added 3 pieces of Revelation gear (head, body, hands)
 v1.03 Added the rest of DOOM set, and DOOM status lockouts
@@ -38,6 +38,12 @@ v1.11 Ephramad's Ring chosen instead of Fickblix's Ring (VR 11-2 pick:
         * Plat. Mog. Belt: Idle and DT (was Audumbla Sash, PDT-4%: DT-3% also
           covers magic, plus HP+10%) and TP.Defense (was Sailfi Belt +1).
 
+v1.12 Earrings / rings kept on one side in every set (no item moves between slots):
+        * Idle and DT right ear: Boii Earring +1 (was Cessance). Cessance is left in TP.Normal /
+          TP.Acc, and Alabaster holds the left ear in Idle / DT, so Cessance had to go there.
+          Neither earring has DT; Boii +1 is already the right ear in the TP / WS sets.
+      Rule (Mark, 2026-12-19): an earring / ring never moves between the left and right slot
+      across sets (GearSwap can skip it as 'already worn' and leave a slot empty).
 ============================================================
 
 
@@ -134,7 +140,7 @@ function get_sets()
         neck={ name="War. Beads +2", augments={'Path: A',}},
         waist="Plat. Mog. Belt", -- DT-3% HP+10% MEva+15 (v1.11)
 		left_ear="Alabaster Earring",
-		right_ear="Cessance Earring",
+		right_ear={ name="Boii Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+11','Mag. Acc.+11','Crit.hit rate+3',}}, -- was Cessance (v1.12: Cessance stays left)
 		left_ring="Karieyh Ring +1",
         right_ring="Warp Ring",
         back={ name="Cichol's Mantle", augments={'VIT+20','Accuracy+20 Attack+20','VIT+10','Weapon skill damage +10%','Damage taken-5%',}},
@@ -210,7 +216,7 @@ function get_sets()
 		neck={ name="War. Beads +2", augments={'Path: A',}},
         waist="Plat. Mog. Belt", -- DT-3% HP+10% MEva+15 (v1.11)
 		left_ear="Alabaster Earring",
-		right_ear="Cessance Earring",
+		right_ear={ name="Boii Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+11','Mag. Acc.+11','Crit.hit rate+3',}}, -- was Cessance (v1.12: Cessance stays left)
         left_ring="Defending Ring",
         right_ring="Murky Ring",
         back={ name="Cichol's Mantle", augments={'VIT+20','Eva.+20 /Mag. Eva.+20','VIT+10','Enmity+10','Magic dmg. taken-10%',}},

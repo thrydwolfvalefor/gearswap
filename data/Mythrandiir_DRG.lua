@@ -2,7 +2,7 @@ include('organizer-lib')
 
 --[[
 ============================================================
-MYTHRANDIIR_DRG GearSwap file v1.02
+MYTHRANDIIR_DRG GearSwap file v1.03
 v1.00 First DRG file for Mythrandiir, built on Mythrandiir_SAM.lua v1.09 (same
       commands: gs c TP / DT / charm / doom / unlock / weapon / th). Sets from
       Myth's findAll export (GearSwap/data/export_findall/Mythrandiir.lua,
@@ -31,6 +31,12 @@ v1.02 Ephramad's Ring chosen instead of Fickblix's Ring (VR 11-2 pick:
         * TP Normal right ring back to Chirich Ring +1; Fickblix's Ring gone.
         * Plat. Mog. Belt: Idle, DT and TP Defense waist (was Ioskeha Belt).
 
+v1.03 Earrings / rings kept on one side in every set (no item moves between slots):
+        * Idle and DT: Anastasi -> left ear (left in TP.Defense / Call Wyvern), Infused -> right;
+          Karieyh +1 / Chirich +1 -> left ring, Murky -> right (right in TP.Defense).
+          Same gear, sides only.
+      Rule (Mark, 2026-12-19): an earring / ring never moves between the left and right slot
+      across sets (GearSwap can skip it as 'already worn' and leave a slot empty).
 ============================================================
 
 
@@ -114,10 +120,10 @@ function get_sets()
         feet="Vishap Greaves +4",
         neck="Elite Royal Collar",     -- DT-5
         waist="Plat. Mog. Belt", -- DT-3% HP+10% MEva+15 (v1.02)
-        left_ear="Infused Earring",    -- Regen+1
-        right_ear="Anastasi Earring",  -- PDT-3 Regen+2
-        left_ring="Murky Ring",        -- DT-10
-        right_ring="Karieyh Ring +1",  -- Regain+5
+        left_ear="Anastasi Earring",   -- PDT-3 Regen+2
+        right_ear="Infused Earring",   -- Regen+1
+        left_ring="Karieyh Ring +1",   -- Regain+5
+        right_ring="Murky Ring",       -- DT-10
         back="Updraft Mantle",
     }
 
@@ -176,10 +182,10 @@ function get_sets()
         feet="Vishap Greaves +4",
         neck="Elite Royal Collar",     -- DT-5
         waist="Plat. Mog. Belt", -- DT-3% HP+10% MEva+15 (v1.02)
-        left_ear="Infused Earring",
-        right_ear="Anastasi Earring",  -- PDT-3
-        left_ring="Murky Ring",        -- DT-10
-        right_ring="Chirich Ring +1",  -- Regen+2
+        left_ear="Anastasi Earring",   -- PDT-3
+        right_ear="Infused Earring",
+        left_ring="Chirich Ring +1",   -- Regen+2
+        right_ring="Murky Ring",       -- DT-10
         back="Updraft Mantle",
     }
 

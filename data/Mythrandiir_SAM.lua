@@ -2,7 +2,7 @@ include('organizer-lib')
 
 --[[
 ============================================================
-MYTHRANDIIR_SAM GearSwap file v1.11
+MYTHRANDIIR_SAM GearSwap file v1.12
 v1.00 First SAM file for Mythrandiir, built on the same layout as
       Shadowhammer_THF.lua v1.00 (same commands: gs c TP / DT / charm /
       doom / unlock / weapon / th). Sets from a scan of Mythrandiir's
@@ -128,6 +128,14 @@ v1.11 Ephramad's Ring chosen instead of Fickblix's Ring (VR 11-2 pick:
           focus); Fickblix's Ring gone.
         * Plat. Mog. Belt: Idle, DT and TP Defense waist (was Ioskeha Belt).
 
+v1.12 Earrings / rings kept on one side in every set (no item moves between slots):
+        * Idle: Steelflash -> left ear, Infused -> right; Karieyh +1 -> left ring, Murky -> right.
+        * DT: Ethereal -> left ear (it's left in Rana); right ear = Kasuga Earring +1
+          (was Steelflash; Steelflash had to go - it's left in the TP sets). No DT change.
+          Chirich +1 -> left ring, Murky -> right.
+        * Murky is now right in Idle / DT / TP.Defense; Karieyh +1 left in Idle and WS.
+      Rule (Mark, 2026-12-19): an earring / ring never moves between the left and right slot
+      across sets (GearSwap can skip it as 'already worn' and leave a slot empty).
 ============================================================
 
 
@@ -236,10 +244,10 @@ function get_sets()
         feet="Danzo Sune-Ate", -- Movement speed +12% (v1.10; was Wakido Sune. +4)
         neck="Elite Royal Collar",     -- DT-5
         waist="Plat. Mog. Belt", -- DT-3% HP+10% MEva+15 (v1.11)
-        left_ear="Infused Earring",    -- Regen+1
-        right_ear="Steelflash Earring",
-        left_ring="Murky Ring",        -- DT-10
-        right_ring="Karieyh Ring +1",  -- Regain+5
+        left_ear="Steelflash Earring",
+        right_ear="Infused Earring",   -- Regen+1
+        left_ring="Karieyh Ring +1",   -- Regain+5
+        right_ring="Murky Ring",       -- DT-10
         back=Capes.TP,                 -- PDT-10
     }
 
@@ -286,10 +294,10 @@ function get_sets()
         feet="Wakido Sune. +4",
         neck="Elite Royal Collar",     -- DT-5
         waist="Plat. Mog. Belt", -- DT-3% HP+10% MEva+15 (v1.11)
-        left_ear="Steelflash Earring",
-        right_ear="Ethereal Earring",
-        left_ring="Murky Ring",        -- DT-10 (set total DT-47, plus PDT-10 from the cape)
-        right_ring="Chirich Ring +1",  -- Regen+2
+        left_ear="Ethereal Earring",
+        right_ear=Kasuga_Ear,          -- (was Steelflash / Ethereal; no DT on any of them)
+        left_ring="Chirich Ring +1",   -- Regen+2
+        right_ring="Murky Ring",       -- DT-10 (set total DT-47, plus PDT-10 from the cape)
         back=Capes.TP,                 -- PDT-10
     }
 

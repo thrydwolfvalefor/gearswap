@@ -2,7 +2,7 @@ include('organizer-lib')
 
 --[[
 ============================================================
-SHADOWHAMMER_THF GearSwap file v1.11
+SHADOWHAMMER_THF GearSwap file v1.12
 v1.00 First THF file, built from Shadowhammer_WAR.lua v1.06 (same layout and
       commands: gs c TP / DT / charm / doom / unlock). Sets from a scan of
       Shadowhammer's THF gear (findAll, 2026-11-23). Added for THF:
@@ -111,6 +111,11 @@ v1.11 Ephramad's Ring chosen instead of Fickblix's Ring (Mark, 2026-12-19:
           Cornelia's Belt (STR+10, Haste+10%, Counter+5) not used: gear Haste
           is already over the 25% cap, Sailfi / Kentarch / Fotia stay.
 
+v1.12 Earrings / rings kept on one side in every set (no item moves between slots):
+        * TP.Normal: Brutal -> left ear, Cessance -> right (Cessance is right in TP.Acc /
+          TP.Defense). Same gear, sides only.
+      Rule (Mark, 2026-12-19): an earring / ring never moves between the left and right slot
+      across sets (GearSwap can skip it as 'already worn' and leave a slot empty).
 ============================================================
 
 
@@ -356,8 +361,8 @@ function get_sets()
         feet="Plun. Poulaines +1",
         neck="Asn. Gorget +2",
         waist="Sailfi Belt +1",
-        left_ear="Cessance Earring",
-        right_ear="Brutal Earring",
+        left_ear="Brutal Earring",
+        right_ear="Cessance Earring",
         left_ring="Chirich Ring +1",
         right_ring="Ephramad's Ring", -- STR/DEX/AGI+10 Acc/Atk+20 PDL+10% (v1.11)
         back=Cape_TP,

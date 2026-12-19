@@ -18,6 +18,19 @@ Each job file keeps its own version history in its header block.
 
 ---
 
+## v1.0.29
+Rule from now on: an earring or ring never moves between the left and right slot across sets. GearSwap can skip an item it sees as "already worn" in the other slot and leave a slot empty (seen on Scrachee: left ear empty after a Cure). Two copies of the same ring (Chirich +1 x2, Saida x2) are fine.
+
+| File | Version | Notes |
+|---|---|---|
+| data/Mythrandiir_SAM.lua | v1.12 | Idle: Steelflash left / Infused right, Karieyh +1 left / Murky right. **DT: right ear Kasuga Earring +1 instead of Steelflash** (Ethereal moves left). Chirich left / Murky right. |
+| data/Mythrandiir_DRG.lua | v1.03 | Idle / DT: Anastasi left / Infused right, Karieyh +1 or Chirich left / Murky right. Same gear. |
+| data/Shadowhammer_WAR.lua | v1.12 | **Idle / DT right ear: Boii Earring +1 instead of Cessance.** |
+| data/Shadowhammer_THF.lua | v1.12 | TP.Normal: Brutal left / Cessance right. Same gear. |
+| gearswap.lua | 1.0.29 | Version = release number. |
+
+Scracheebrat_RDM v1.01 already follows the rule (v1.0.28).
+
 ## v1.0.28
 | File | Version | Notes |
 |---|---|---|
