@@ -18,6 +18,17 @@ Each job file keeps its own version history in its header block.
 
 ---
 
+## v1.0.31
+Shadow's Skulker's +2 set is complete (2026-12-21 gear log).
+
+| File | Version | Notes |
+|---|---|---|
+| data/Shadowhammer_THF.lua | v1.13 | Skulk. Culottes +2 and Skulk. Poulaines +2 replace the +1s (which are gone, so Despoil and the TH set were equipping nothing in legs/feet). Despoil: Culottes +2 + Poulaines +2. TH set feet: Poulaines +2 (TH+4). Idle / DT legs: Culottes +2 (DT-12, was Mummu Kecks +2). TP Defense: Skulker's Bonnet +2, Culottes +2, Poulaines +2. TP Normal and WS sets unchanged. |
+| data/Shadowhammer_WAR.lua | v1.13 | New Warrior's Charge JA set: Agoge Cuisses +4 (Enhances "Warrior's Charge"). No other changes. |
+| gearswap.lua | 1.0.31 | Version = release number. |
+
+No earring or ring changes sides in any set.
+
 ## v1.0.30
 | File | Version | Notes |
 |---|---|---|

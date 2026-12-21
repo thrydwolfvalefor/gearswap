@@ -2,7 +2,7 @@ include('organizer-lib')
 
 --[[
 ============================================================
-SHADOWHAMMER_WAR GearSwap file v1.12
+SHADOWHAMMER_WAR GearSwap file v1.13
 v1.01 Reorganized the created Version section and ALL GEAR section to the top.
 v1.02 Added 3 pieces of Revelation gear (head, body, hands)
 v1.03 Added the rest of DOOM set, and DOOM status lockouts
@@ -44,6 +44,11 @@ v1.12 Earrings / rings kept on one side in every set (no item moves between slot
           Neither earring has DT; Boii +1 is already the right ear in the TP / WS sets.
       Rule (Mark, 2026-12-19): an earring / ring never moves between the left and right slot
       across sets (GearSwap can skip it as 'already worn' and leave a slot empty).
+v1.13 Gear review (2026-12-21 //find gear log). Every item the sets use is in inventory /
+      wardrobes. New: Warrior's Charge JA set = Agoge Cuisses +4 (its augment: Enhances
+      "Warrior's Charge" effect; it was owned but no set used it). No other set changed.
+        * Gavialis Helm is no longer owned; nothing triggers sets.WS.Gavialis (no WS set
+          has a Gavialis day list), so it stays inert.
 ============================================================
 
 
@@ -175,6 +180,9 @@ function get_sets()
 	}
     sets.JA.Warcry = {
 		head="Agoge Mask +4",
+	}
+	sets.JA["Warrior's Charge"] = {
+		legs="Agoge Cuisses +4",		-- Enhances "Warrior's Charge" effect (v1.13)
 	}
 	sets.Enmity = {
         head="Pumm. Mask +4",

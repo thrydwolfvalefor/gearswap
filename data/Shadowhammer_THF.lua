@@ -2,7 +2,7 @@ include('organizer-lib')
 
 --[[
 ============================================================
-SHADOWHAMMER_THF GearSwap file v1.12
+SHADOWHAMMER_THF GearSwap file v1.13
 v1.00 First THF file, built from Shadowhammer_WAR.lua v1.06 (same layout and
       commands: gs c TP / DT / charm / doom / unlock). Sets from a scan of
       Shadowhammer's THF gear (findAll, 2026-11-23). Added for THF:
@@ -116,6 +116,20 @@ v1.12 Earrings / rings kept on one side in every set (no item moves between slot
           TP.Defense). Same gear, sides only.
       Rule (Mark, 2026-12-19): an earring / ring never moves between the left and right slot
       across sets (GearSwap can skip it as 'already worn' and leave a slot empty).
+v1.13 Full Skulker's +2 set (2026-12-21 //find gear log): Skulk. Culottes +2 (last
+      piece: "Despoil"+11, crit rate+6%, DT-12%, Acc/Atk+53) and Skulk. Poulaines +2
+      ("Treasure Hunter"+4, "Despoil" effect +7, DT-10%, Acc/Atk+50). The Culottes +1,
+      Poulaines +1, Bonnet +1 and Armlets +1 are gone (removed from ALL GEAR).
+        * Despoil: Culottes +2 + Poulaines +2 (both +1s were still named here).
+        * TH set feet: Poulaines +2 (TH+4, was the +1 TH+3).
+        * Idle / DT legs: Culottes +2 (DT-12, was Mummu Kecks +2 DT-5). Feet stay
+          Pill. Poulaines +4 for movement speed+18% (DT set is ~55%, past the 50% cap).
+        * TP Defense: head Skulker's Bonnet +2 (TA+5, PDL+7, was Pill. Bonnet +4),
+          legs Culottes +2, feet Poulaines +2 (was Plun. Poulaines +1). DT ~54%
+          (cap 50%) and 4 Skulker's pieces on.
+        * Unchanged on purpose: TP Normal keeps Pill. Culottes +4 (TA+5, crit dmg+5,
+          Acc+64) and Plun. Poulaines +1 (TA+3, TA damage+7); WS sets keep Mummu /
+          Pillager's. No earring or ring moved.
 ============================================================
 
 
@@ -133,11 +147,9 @@ ammo:       Aurgelmir Orb (STP+4), Voluspa Tathlum (Acc/Atk+10), Oshasha's Treat
 
 head="Pill. Bonnet +4",        -- WSD+9 crit dmg+5 Acc+63 Haste+8
 head="Skulker's Bonnet +2",    -- TA+5 Acc/Atk+51 Accomplice/Collaborator+18 Haste+8 (v1.05)
-head="Skulker's Bonnet +1",    -- TA+4 Accomplice/Collaborator+15%
 body="Skulker's Vest +2",      -- WSD+8% Acc/Atk+54 STR+35 DEX+46 Dagger skill+33, Augments Conspirator (v1.07)
 hands="Skulk. Armlets +2",     -- "Sneak Attack"+28 Acc+52 Atk+62 DEX+48 DT-10% (v1.09)
-hands="Skulk. Armlets +1",     -- "Sneak Attack"+25 (replaced by +2 in v1.09)
-legs="Skulk. Culottes +1",     -- "Despoil"+9 crit rate+5 (iLvl 119)
+legs="Skulk. Culottes +2",     -- "Despoil"+11 crit rate+6 DT-12% Acc/Atk+53 STR+39 (v1.13; the +1 is gone)
 head="Mummu Bonnet +2",        -- crit rate+5 DEX+39
 head="Plun. Bonnet +1",        -- Mug+3 Enmity+5
 
@@ -159,7 +171,7 @@ legs="Ta'lab Trousers",        -- TA+3
 feet="Pill. Poulaines +4",     -- Steal+15 Flee movement speed+18% Acc+62
 feet="Mummu Gamash. +2",       -- crit rate+5 AGI+57
 feet="Plun. Poulaines +1",     -- TA+3 TA damage+7
-feet="Skulk. Poulaines +1",    -- TH+3 "Despoil" effect +6
+feet="Skulk. Poulaines +2",    -- TH+4 "Despoil" effect +7 DT-10% Acc/Atk+50 AGI+52 (v1.13; the +1 is gone)
 
 neck="Asn. Gorget +2",         -- Acc+25 TA damage+5 (Rudra's Storm BiS neck)
 neck="Fotia Gorget",
@@ -260,8 +272,8 @@ function get_sets()
         head="Pill. Bonnet +4",
         body="Pill. Vest +4",
         hands="Skulk. Armlets +2",    -- DT-10% (v1.09)
-        legs="Mummu Kecks +2",
-        feet="Pill. Poulaines +4",
+        legs="Skulk. Culottes +2",    -- DT-12% (v1.13; was Mummu Kecks +2, DT-5%)
+        feet="Pill. Poulaines +4",    -- movement speed+18%
         neck="Elite Royal Collar",
         waist="Plat. Mog. Belt", -- DT-3% HP+10% MEva+15 (v1.11)
         left_ear="Alabaster Earring",
@@ -277,7 +289,7 @@ function get_sets()
     sets.JA.Flee         = {feet="Pill. Poulaines +4"}
     sets.JA.Hide         = {body="Pill. Vest +4"}
     sets.JA.Mug          = {head="Plun. Bonnet +1"}
-    sets.JA.Despoil      = {legs="Skulk. Culottes +1", feet="Skulk. Poulaines +1"}
+    sets.JA.Despoil      = {legs="Skulk. Culottes +2", feet="Skulk. Poulaines +2"}   -- v1.13: Despoil+11 / Despoil effect+7
     sets.JA.Conspirator  = {body="Skulker's Vest +2"}
     sets.JA.Accomplice   = {head="Skulker's Bonnet +2"}
     sets.JA.Collaborator = {head="Skulker's Bonnet +2"}
@@ -303,7 +315,7 @@ function get_sets()
     sets.TH = {
         ammo="Per. Lucky Egg",          -- only without a ranged weapon (v1.01)
         hands="Plun. Armlets +2",
-        feet="Skulk. Poulaines +1",
+        feet="Skulk. Poulaines +2",     -- TH+4 (v1.13; was the +1, TH+3)
     }
 
     -- Status Sets
@@ -331,8 +343,8 @@ function get_sets()
         head="Pill. Bonnet +4",
         body="Pill. Vest +4",
         hands="Skulk. Armlets +2",    -- DT-10% (v1.09)
-        legs="Mummu Kecks +2",        -- DT-5
-        feet="Pill. Poulaines +4",
+        legs="Skulk. Culottes +2",    -- DT-12 (v1.13; was Mummu Kecks +2, DT-5)
+        feet="Pill. Poulaines +4",    -- movement speed+18% (DT is already past the -50% cap)
         neck="Elite Royal Collar",    -- DT-5
         waist="Plat. Mog. Belt", -- DT-3% HP+10% MEva+15 (v1.11)
         left_ear="Alabaster Earring", -- DT-5
@@ -369,11 +381,11 @@ function get_sets()
     }
     sets.TP.Defense = {
         ammo="Aurgelmir Orb",
-        head="Pill. Bonnet +4",
+        head="Skulker's Bonnet +2",   -- TA+5 Acc/Atk+51 PDL+7% (v1.13; was Pill. Bonnet +4)
         body="Pill. Vest +4",
         hands="Skulk. Armlets +2",    -- DT-10% (v1.09)
-        legs="Mummu Kecks +2",
-        feet="Plun. Poulaines +1",
+        legs="Skulk. Culottes +2",    -- DT-12% crit rate+6 (v1.13; was Mummu Kecks +2, DT-5%)
+        feet="Skulk. Poulaines +2",   -- DT-10% Acc/Atk+50 (v1.13; was Plun. Poulaines +1)
         neck="Asn. Gorget +2",
         waist="Plat. Mog. Belt", -- DT-3% HP+10% MEva+15 (v1.11)
         left_ear="Alabaster Earring",
