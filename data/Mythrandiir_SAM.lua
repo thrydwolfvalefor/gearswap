@@ -2,7 +2,7 @@ include('organizer-lib')
 
 --[[
 ============================================================
-MYTHRANDIIR_SAM GearSwap file v1.13
+MYTHRANDIIR_SAM GearSwap file v1.14
 v1.00 First SAM file for Mythrandiir, built on the same layout as
       Shadowhammer_THF.lua v1.00 (same commands: gs c TP / DT / charm /
       doom / unlock / weapon / th). Sets from a scan of Mythrandiir's
@@ -140,6 +140,14 @@ v1.13 gs c weapon "Lance" mode: Shining One (Myth upgraded Kaja Lance into it; K
       longer in his gear log 2026-12-19, so the old mode equipped nothing). SAM can wear Shining
       One (WAR/PLD/SAM/DRG); Impulse Drive +40% carries over. Checked against Myth's findAll gear
       log: Danzo Sune-Ate (Idle feet) and Ephramad's Ring (WS right ring) are in place.
+v1.14 Check against Myth's findAll gear log saved 2026-12-22 (stats from BG Wiki).
+        * New gear: Thrud Earring (STR+10 WSD+3). Left ear on Tachi: Rana (was Ethereal,
+          Atk+5), and on any WS at 2900+ TP, where Moonshade's TP Bonus is wasted.
+        * Impulse Drive: neck Rep. Plat. Medal (STR+10 Atk+30), was Fotia Gorget. If attack
+          is capped (full party buffs) Fotia is about even or better.
+        * TP Acc: right ring Ephramad's Ring (Acc+20 DEX+10), was the second Chirich (Acc+10).
+        * WS / JA gear is now also put on in precast (was midcast only), so it is always on
+          before the action packet goes out.
 ============================================================
 
 
@@ -184,7 +192,7 @@ neck="Elite Royal Collar",     -- DT-5
 waist="Ioskeha Belt",          -- Haste+7 DA+8 Acc+12
 waist="Fotia Belt",            -- WS latent: fTP+25/256 and accuracy on any WS with a SC property
 
-xxx_ear="Moonshade Earring" (TP Bonus +250), "Steelflash Earring" (Acc+8 STP+1), "Thunder Pearl" (DEX+3),
+xxx_ear="Thrud Earring" (STR+10 VIT+10 WSD+3), "Moonshade Earring" (TP Bonus +250), "Steelflash Earring" (Acc+8 STP+1), "Thunder Pearl" (DEX+3),
         "Flame Pearl" (STR+3), "Ethereal Earring" (Atk+5), "Infused Earring" (Regen+1)
 
 xxx_ring="Chirich Ring +1" x2 (STP+6 Acc+10 Regen+2),
@@ -341,6 +349,7 @@ function get_sets()
         legs="Wakido Haidate +4",
         feet="Wakido Sune. +4",
         neck="Portus Collar",
+        right_ring="Ephramad's Ring",  -- Acc/Atk+20 STR/DEX+10 (v1.14)
     })
 
     -- Weapon Skill Sets, first one is the default if not specified below
@@ -368,11 +377,11 @@ function get_sets()
     sets.WS["Tachi: Shoha"]    = set_combine(sets.WS, {})
     sets.WS["Tachi: Gekko"]    = set_combine(sets.WS, {})
     sets.WS["Tachi: Yukikaze"] = set_combine(sets.WS, {})
-    sets.WS["Impulse Drive"]   = set_combine(sets.WS, {})
+    sets.WS["Impulse Drive"]   = set_combine(sets.WS, {neck="Rep. Plat. Medal"})   -- STR 100% (v1.14)
 
     -- Multi-hit STR WSs (Rana 3 hits, Stardiver 4 hits): WSD only on the first
-    -- hit, so trade the Karieyh for STR. Rana: TP only changes accuracy -> Ethereal over Moonshade.
-    sets.WS["Tachi: Rana"] = set_combine(sets.WS, {left_ring="Ifrit Ring", left_ear="Ethereal Earring"})
+    -- hit, so trade the Karieyh for STR. Rana: TP only changes accuracy -> Thrud over Moonshade.
+    sets.WS["Tachi: Rana"] = set_combine(sets.WS, {left_ring="Ifrit Ring", left_ear="Thrud Earring"})
     sets.WS["Stardiver"]   = set_combine(sets.WS, {left_ring="Ifrit Ring"})
 
     -- Ageha / Hobaku: landing the effect matters (magic accuracy) -> Wakido already has it
@@ -388,6 +397,11 @@ function get_sets()
     sets.WS["Tachi: Koki"]   = sets.WS.Magic
     sets.WS["Tachi: Kagero"] = sets.WS.Magic
     sets.WS["Tachi: Goten"]  = sets.WS.Magic
+
+    -- At 2900+ TP Moonshade's TP Bonus runs past the 3000 cap: swap to STR / WSD (v1.14).
+    -- Laid over the WS set by equip_action_gear().
+    WS_full_TP = 2900
+    sets.FullTP = {left_ear="Thrud Earring"}
 
 end
 
@@ -409,7 +423,22 @@ function equip_weapons()
     if w then equip(w) end
 end
 
+-- Job ability and weapon skill gear. Called from precast, so it is on before the action
+-- goes out, and again from midcast (nothing is sent twice if it is already worn).
+function equip_action_gear(spell)
+    if sets.JA[spell.english] then
+        equip(sets.JA[spell.english])
+    elseif spell.type == 'WeaponSkill' then
+        equip(sets.WS[spell.english] or sets.WS)
+        if player.tp and player.tp >= WS_full_TP then equip(sets.FullTP) end
+        for buff, overlay in pairs(sets.Buff) do
+            if buffactive[buff] then equip(overlay) end
+        end
+    end
+end
+
 function precast(spell)
+    equip_action_gear(spell)
     if buffactive['Doom'] then
         for slot,_ in pairs(sets.Doom) do enable(slot) end  -- Doom overrides a Charm lock
         equip(sets.Doom)
@@ -427,15 +456,7 @@ end
 
 
 function midcast(spell)
-    if sets.JA[spell.english] then
-        equip(sets.JA[spell.english])
-    elseif spell.type == 'WeaponSkill' then
-        local ws_set = sets.WS[spell.english] or sets.WS
-        equip(ws_set)
-        for buff, overlay in pairs(sets.Buff) do
-            if buffactive[buff] then equip(overlay) end
-        end
-    end
+    equip_action_gear(spell)
 end
 
 

@@ -18,6 +18,16 @@ Each job file keeps its own version history in its header block.
 
 ---
 
+## v1.0.32
+Mythrandiir DRG and SAM checked against his 2026-12-22 gear log. Not yet tested in game.
+
+| File | Version | Notes |
+|---|---|---|
+| data/Mythrandiir_DRG.lua | v1.04 | **Impulse Drive / Sonic Thrust neck: Rep. Plat. Medal (was Fotia Gorget).** New gear: Thrud Earring (Penta Thrust, and any WS at 2900+ TP), Cornelia's Belt (Impulse Drive at 2900+ TP). Penta Thrust left ring: Ifrit. TP Acc: Dragoon's Collar and Ephramad's Ring. Call Wyvern: Dragoon's Collar (Wyvern Lv+1). WS / JA gear now also goes on in precast. |
+| data/Mythrandiir_SAM.lua | v1.14 | Thrud Earring on Tachi: Rana (was Ethereal) and on any WS at 2900+ TP. Impulse Drive neck: Rep. Plat. Medal (was Fotia Gorget). TP Acc right ring: Ephramad's Ring. WS / JA gear now also goes on in precast. |
+| gearswap.lua | 1.0.32 | Version = release number. |
+
+No earring or ring changes sides in any set. Other job files unchanged.
 ## v1.0.31
 Shadow's Skulker's +2 set is complete (2026-12-21 gear log).
 

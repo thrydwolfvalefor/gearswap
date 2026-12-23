@@ -2,7 +2,7 @@ include('organizer-lib')
 
 --[[
 ============================================================
-MYTHRANDIIR_DRG GearSwap file v1.03
+MYTHRANDIIR_DRG GearSwap file v1.04
 v1.00 First DRG file for Mythrandiir, built on Mythrandiir_SAM.lua v1.09 (same
       commands: gs c TP / DT / charm / doom / unlock / weapon / th). Sets from
       Myth's findAll export (GearSwap/data/export_findall/Mythrandiir.lua,
@@ -37,6 +37,21 @@ v1.03 Earrings / rings kept on one side in every set (no item moves between slot
           Same gear, sides only.
       Rule (Mark, 2026-12-19): an earring / ring never moves between the left and right slot
       across sets (GearSwap can skip it as 'already worn' and leave a slot empty).
+
+v1.04 Full check against Myth's findAll gear log saved 2026-12-22 (stats from BG Wiki).
+        * Impulse Drive / Sonic Thrust: neck Rep. Plat. Medal (STR+10 Atk+30), was Fotia
+          Gorget. Fotia only adds ~0.1 fTP, worth most on Stardiver / Penta Thrust, which
+          keep it. If attack is capped (full party buffs) Fotia is about even or better.
+        * New gear: Thrud Earring (STR+10 WSD+3). Left ear on Penta Thrust (TP only changes
+          its accuracy), and on any WS at 2900+ TP, where Moonshade's TP Bonus is wasted.
+        * New gear: Cornelia's Belt (STR+10 Haste+10). Impulse Drive waist at 2900+ TP only;
+          below that Fotia Belt wins. Not for TP: gear haste is already over the cap.
+        * Penta Thrust: left ring Ifrit (5 hits, WSD is first hit only).
+        * TP Acc: Dragoon's Collar (Acc+15, was Portus Acc+3) and Ephramad's Ring (Acc+20
+          DEX+10, was the second Chirich Acc+10).
+        * Call Wyvern: Dragoon's Collar added (Wyvern Lv+1, on top of the earring's Lv+1).
+        * WS / JA gear is now also put on in precast (was midcast only), so it is always on
+          before the action packet goes out.
 ============================================================
 
 
@@ -62,18 +77,20 @@ neck="Ocachi Gorget",          -- STP+5
 neck="Portus Collar",          -- DA+3 Acc+3
 neck="Elite Royal Collar",     -- DT-5
 neck="Ygnas's Resolve +1",     -- WSD+25% (Reives only)
-neck="Dragoon's Collar",       -- Acc/Atk+15 Crit+2 Wyvern Lv+1 (in safe2 - move to use)
+neck="Dragoon's Collar",       -- Acc/Atk+15 Crit+2 Wyvern Lv+1
 
 waist="Ioskeha Belt",          -- Haste+7 DA+8 Acc+12
 waist="Fotia Belt",            -- WS latent
+waist="Cornelia's Belt",       -- STR+10 Haste+10
+waist="Plat. Mog. Belt",       -- DT-3 HP+10% MEva+15
 
 xxx_ear="Pel. Earring +1" (right ear only: PDL+8% Subtle Blow+6 Wyvern Lv+1),
-        "Moonshade Earring" (TP Bonus +250), "Steelflash Earring" (Acc+8 STP+1),
+        "Thrud Earring" (STR+10 VIT+10 WSD+3), "Moonshade Earring" (TP Bonus +250), "Steelflash Earring" (Acc+8 STP+1),
         "Ethereal Earring" (Atk+5), "Anastasi Earring" (PDT-3 Regen+2 Wyvern HP+50),
         "Infused Earring" (Regen+1), "Peltast's Earring" (right ear, PDL+7%; +1 is better)
 
 xxx_ring="Chirich Ring +1" x2 (STP+6 Acc+10), "Karieyh Ring +1" (WSD+4 Regain+5),
-         "Ifrit Ring" x2 (STR+8), "Murky Ring" (DT-10), "Ramuh Ring" (DEX+8),
+         "Ephramad's Ring" (STR/DEX/AGI+10 Acc/Atk+20 PDL+10), "Ifrit Ring" x2 (STR+8), "Murky Ring" (DT-10), "Ramuh Ring" (DEX+8),
          "Rajas Ring" (STP+5), "Drake Ring" (in safe: Jump latent)
 
 back="Updraft Mantle",         -- Acc/Atk+20 VIT+8, Wyvern HP+100 Atk+20
@@ -85,10 +102,10 @@ NEXT GEAR TO GET FOR DRG DAMAGE (easiest -> hardest)
     TP: DEX+20 Acc/Atk+20 Acc+10 "Store TP"+10 (or DA+10) PDT-10
     WS: STR+20 Acc/Atk+20 STR+10 Weapon skill damage+10% PDT-10
  2. Dragoon's Collar -> Dgn. Collar +1/+2 (JSE neck, Odyssey) - TP and WS neck.
-    Until then: move the Dragoon's Collar you own out of safe2 (Acc/Atk+15 Crit+2).
+    The Dragoon's Collar you own is in TP Acc and Call Wyvern (v1.04).
  3. Sailfi Belt +1 (TP: Haste+9 TA+2) and Sherida Earring (DA+5 STR/DEX).
  4. Rings: Niqmaddu Ring (QA+3, TP and WS), Regal Ring, Epaminondas's Ring (WSD+5).
- 5. Thrud Earring (STR/WSD) for Stardiver / Impulse Drive.
+ 5. [DONE v1.04] Thrud Earring (STR/WSD).
  6. Nyame set (Odyssey) - WS armor (Stardiver / Impulse Drive / Savage Blade) and DT.
  7. Gleti's set (Odyssey) - TP / multi-hit / crit WS armor.
  8. Peltast's +1 -> +2/+3 Empyrean armor (Plackart TP body, Vambraces WS hands,
@@ -146,6 +163,7 @@ function get_sets()
         back="Updraft Mantle",         -- Wyvern HP+100
         right_ear="Pel. Earring +1",   -- Wyvern Lv+1
         left_ear="Anastasi Earring",   -- Wyvern HP+50
+        neck="Dragoon's Collar",       -- Wyvern Lv+1
     }
 
     -- Worn on the WS when the buff is up (overlays the WS set)
@@ -220,8 +238,9 @@ function get_sets()
         right_ring="Murky Ring",       -- DT-10 (total DT-18 PDT-3)
     })
     sets.TP.Acc = set_combine(sets.TP.Normal, {
-        neck="Portus Collar",          -- Acc+3 DA+3
-        left_ear="Steelflash Earring",
+        neck="Dragoon's Collar",       -- Acc/Atk+15 Crit+2 (v1.04)
+        left_ear="Steelflash Earring", -- Acc+8
+        right_ring="Ephramad's Ring",  -- Acc/Atk+20 STR/DEX+10 (v1.04)
     })
 
     -- Weapon Skill Sets, first one is the default if not specified below
@@ -243,14 +262,22 @@ function get_sets()
     }
 
     -- Impulse Drive (2 hits, STR 100%; Shining One adds +40% and TP-based crit rate)
-    sets.WS["Impulse Drive"] = set_combine(sets.WS, {})
+    -- fTP 1.0 / 3.0 / 5.5: Moonshade is huge here; STR/Attack neck over Fotia (v1.04)
+    sets.WS["Impulse Drive"] = set_combine(sets.WS, {neck="Rep. Plat. Medal"})
 
     -- Stardiver (4 hits, STR 85%): WSD only on the first hit, so STR over Karieyh
     sets.WS["Stardiver"] = set_combine(sets.WS, {left_ring="Ifrit Ring"})
 
-    -- Other single-hit polearm WSs use the default set
-    sets.WS["Sonic Thrust"] = set_combine(sets.WS, {})
-    sets.WS["Penta Thrust"] = set_combine(sets.WS, {})
+    -- Sonic Thrust: high fTP (3.0+), so the STR/Attack neck beats Fotia
+    sets.WS["Sonic Thrust"] = set_combine(sets.WS, {neck="Rep. Plat. Medal"})
+    -- Penta Thrust (5 hits): TP only changes accuracy -> Thrud over Moonshade
+    sets.WS["Penta Thrust"] = set_combine(sets.WS, {left_ear="Thrud Earring", left_ring="Ifrit Ring"})
+
+    -- At 2900+ TP Moonshade's TP Bonus runs past the 3000 cap: swap to STR (v1.04).
+    -- Laid over the WS set by equip_action_gear().
+    WS_full_TP = 2900
+    sets.FullTP = {left_ear="Thrud Earring"}                                 -- any WS
+    sets.FullTP_ID = {left_ear="Thrud Earring", waist="Cornelia's Belt"}     -- Impulse Drive
 
 end
 
@@ -272,7 +299,24 @@ function equip_weapons()
     if w then equip(w) end
 end
 
+-- Job ability and weapon skill gear. Called from precast, so it is on before the action
+-- goes out, and again from midcast (nothing is sent twice if it is already worn).
+function equip_action_gear(spell)
+    if sets.JA[spell.english] then
+        equip(sets.JA[spell.english])
+    elseif spell.type == 'WeaponSkill' then
+        equip(sets.WS[spell.english] or sets.WS)
+        if player.tp and player.tp >= WS_full_TP then
+            equip(spell.english == 'Impulse Drive' and sets.FullTP_ID or sets.FullTP)
+        end
+        for buff, overlay in pairs(sets.Buff) do
+            if buffactive[buff] then equip(overlay) end
+        end
+    end
+end
+
 function precast(spell)
+    equip_action_gear(spell)
     if buffactive['Doom'] then
         for slot,_ in pairs(sets.Doom) do enable(slot) end  -- Doom overrides a Charm lock
         equip(sets.Doom)
@@ -290,15 +334,7 @@ end
 
 
 function midcast(spell)
-    if sets.JA[spell.english] then
-        equip(sets.JA[spell.english])
-    elseif spell.type == 'WeaponSkill' then
-        local ws_set = sets.WS[spell.english] or sets.WS
-        equip(ws_set)
-        for buff, overlay in pairs(sets.Buff) do
-            if buffactive[buff] then equip(overlay) end
-        end
-    end
+    equip_action_gear(spell)
 end
 
 
