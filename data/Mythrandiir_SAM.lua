@@ -2,7 +2,7 @@ include('organizer-lib')
 
 --[[
 ============================================================
-MYTHRANDIIR_SAM GearSwap file v1.14
+MYTHRANDIIR_SAM GearSwap file v1.15
 v1.00 First SAM file for Mythrandiir, built on the same layout as
       Shadowhammer_THF.lua v1.00 (same commands: gs c TP / DT / charm /
       doom / unlock / weapon / th). Sets from a scan of Mythrandiir's
@@ -148,6 +148,11 @@ v1.14 Check against Myth's findAll gear log saved 2026-12-22 (stats from BG Wiki
         * TP Acc: right ring Ephramad's Ring (Acc+20 DEX+10), was the second Chirich (Acc+10).
         * WS / JA gear is now also put on in precast (was midcast only), so it is always on
           before the action packet goes out.
+v1.15 Check against Myth's findAll gear log saved 2026-12-24.
+        * New use for Cornelia's Belt (STR+10): waist on Tachi: Fudo and Impulse Drive at
+          2900+ TP, where their fTP is so high that Fotia Belt adds under 2%. Below that
+          Fotia Belt stays. Same rule as the DRG file's Impulse Drive.
+        * Everything else is already the best owned piece; no other set changed.
 ============================================================
 
 
@@ -191,6 +196,7 @@ neck="Elite Royal Collar",     -- DT-5
 
 waist="Ioskeha Belt",          -- Haste+7 DA+8 Acc+12
 waist="Fotia Belt",            -- WS latent: fTP+25/256 and accuracy on any WS with a SC property
+waist="Cornelia's Belt",       -- STR+10 Haste+10 (Fudo / Impulse Drive at 2900+ TP)
 
 xxx_ear="Thrud Earring" (STR+10 VIT+10 WSD+3), "Moonshade Earring" (TP Bonus +250), "Steelflash Earring" (Acc+8 STP+1), "Thunder Pearl" (DEX+3),
         "Flame Pearl" (STR+3), "Ethereal Earring" (Atk+5), "Infused Earring" (Regen+1)
@@ -402,6 +408,8 @@ function get_sets()
     -- Laid over the WS set by equip_action_gear().
     WS_full_TP = 2900
     sets.FullTP = {left_ear="Thrud Earring"}
+    -- Fudo / Impulse Drive: high fTP at full TP, so STR beats Fotia Belt too (v1.15)
+    sets.FullTP_STR = {left_ear="Thrud Earring", waist="Cornelia's Belt"}
 
 end
 
@@ -430,7 +438,10 @@ function equip_action_gear(spell)
         equip(sets.JA[spell.english])
     elseif spell.type == 'WeaponSkill' then
         equip(sets.WS[spell.english] or sets.WS)
-        if player.tp and player.tp >= WS_full_TP then equip(sets.FullTP) end
+        if player.tp and player.tp >= WS_full_TP then
+            local high_ftp = spell.english == 'Tachi: Fudo' or spell.english == 'Impulse Drive'
+            equip(high_ftp and sets.FullTP_STR or sets.FullTP)
+        end
         for buff, overlay in pairs(sets.Buff) do
             if buffactive[buff] then equip(overlay) end
         end

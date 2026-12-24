@@ -18,6 +18,16 @@ Each job file keeps its own version history in its header block.
 
 ---
 
+## v1.0.33
+Mythrandiir: new MNK file, and SAM / DRG checked against his 2026-12-24 gear log. Not yet tested in game.
+
+| File | Version | Notes |
+|---|---|---|
+| data/Mythrandiir_MNK.lua | v1.00 | **New.** TP: Malignance hands / legs / feet with Anchor. Crown +4 and Anch. Cyclas +4. WS: Anchorite +4 with Fotia Gorget + Belt; own sets for Asuran Fists and Shijin Spiral. Footwork puts on Anch. Gaiters +4, Boost puts on Ask Sash. `gs c weapon`: None / Karambit / Dragon Fangs. Same commands as the other files. |
+| data/Mythrandiir_SAM.lua | v1.15 | Cornelia's Belt on Tachi: Fudo and Impulse Drive at 2900+ TP (was Fotia Belt). |
+| gearswap.lua | 1.0.33 | Version = release number. |
+
+Mythrandiir_DRG v1.04 needed no changes. No earring or ring changes sides in any set.
 ## v1.0.32
 Mythrandiir DRG and SAM checked against his 2026-12-22 gear log. Not yet tested in game.
 
